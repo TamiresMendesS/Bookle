@@ -17,12 +17,11 @@ struct HomeView: View {
                 Text("Em Andamento")
                     .font(.title2)
                     .bold()
-                    .foregroundStyle(Color("TextColor"))
                 Text("Recentes")
                     .font(.title2)
                     .bold()
-                    .foregroundStyle(Color("TextColor"))
             }
+            .foregroundStyle(Color("TextColor"))
         }
     }
 }

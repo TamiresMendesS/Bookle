@@ -7,12 +7,30 @@
 import SwiftUI
 
 struct ShelfView: View {
+    @State var searchableText = ""
+    
     var body: some View{
-        ZStack{
-            Color("BackgroundColor")
-                .ignoresSafeArea()
-            Text("Shelf")
+        NavigationStack{
+            ZStack{
+                Color("BackgroundColor")
+                    .ignoresSafeArea()
+            }
+            .toolbar{
+                ToolbarItem(placement: .navigation){
+                    Text("Estante")
+                        .font(.title)
+                        .bold()
+                        .foregroundStyle(Color("TextColor"))
+                }
+                ToolbarItem{
+                    Image(systemName: "plus")
+                        .font(.title2)
+                        .bold()
+                        .foregroundStyle(Color("TextColor"))
+                }
+            }
         }
+        .searchable(text: $searchableText)
     }
 }
 

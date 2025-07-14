@@ -10,9 +10,24 @@ import SwiftUI
 struct DataView: View {
     var body: some View{
         ZStack{
-            Color("BackgroundColor")
-                .ignoresSafeArea()
-            Text("Data")
+            ZStack{
+                Color("BackgroundColor")
+                    .ignoresSafeArea()
+                VStack{
+                    Text("Você já leu...")
+                        .padding(.trailing, 200)
+                    Text("0")
+                        .font(.system(size: 128))
+                    Text("livros!")
+                        .padding(.leading, 200)
+                }
+                .foregroundStyle(Color("TextColor"))
+                .font(.title)
+                .bold()
+                .padding(.bottom, 424)
+            }
+                ProgressContent()
+                    .padding(.top, 300)
         }
     }
 }
