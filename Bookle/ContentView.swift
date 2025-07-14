@@ -14,17 +14,17 @@ struct ContentView: View {
                 .tabItem{
                     Label("Home", systemImage: "house")
                 }
-            HomeView()
+            ShelfView()
                 .tabItem{
-                    Label("Home", systemImage: "books.vertical")
+                    Label("Estante", systemImage: "books.vertical")
                 }
-            HomeView()
+            DataView()
                 .tabItem{
-                    Label("Home", systemImage: "chart.pie")
+                    Label("Dados", systemImage: "chart.pie")
                 }
-            HomeView()
+            EventView()
                 .tabItem{
-                    Label("Home", systemImage: "star")
+                    Label("Eventos", systemImage: "star")
                 }
         }
     }
