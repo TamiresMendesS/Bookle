@@ -13,9 +13,18 @@ struct CreateGoal: View {
         VStack{
             Form{
                 Section{
-                    TextField("Quantidade de Livros", text: $qtde)
-                    TextField("Período de leitura", text: $qtde)
-                    TextField("Anotações", text: $qtde)
+                    HStack{
+                        Text("Quantidade de Livros:")
+                        TextField("", text: $qtde)
+                    }
+                    HStack{
+                        Text("Período de leitura:")
+                        TextField("", text: $qtde)
+                    }
+                    HStack{
+                        Text("Anotações:")
+                        TextField("", text: $qtde)
+                    }
                 }
                 .foregroundColor(Color("TextColor"))
                 .listRowSeparatorTint(Color("TextColor"))

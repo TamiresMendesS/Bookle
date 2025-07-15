@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct GoalsView: View {
-    @State var qtde: String = ""
     var body: some View{
         NavigationStack{
             ZStack{
