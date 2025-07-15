@@ -13,7 +13,7 @@ struct EventView: View {
             ZStack{
                 Color("BackgroundColor")
                     .ignoresSafeArea()
-                VStack{
+                VStack(alignment: .leading){
                     HStack{
                         Image(systemName: "bell")
                         Text("Eventos marcados")
@@ -21,8 +21,15 @@ struct EventView: View {
                     HStack{
                         Image(systemName: "person.3")
                         Text("Gerenciar grupo de leitura")
+                        Image(systemName: "plus")
+                    }
+                    ParticipantCard()
+                    HStack{
+                        Image(systemName: "shippingbox")
+                        Text("Sortear sugestões de leitura") //tornar botão
                     }
                 }
+                .foregroundStyle(Color("TextColor"))
             }
             .toolbar{
                 ToolbarItem(placement: .navigation){

@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+//TODO: AJUSTAR PADDINGS E CHECAR RESPONSIVIDADE
 struct ContentView: View {
     var body: some View {
         TabView{
