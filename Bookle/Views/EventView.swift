@@ -39,10 +39,12 @@ struct EventView: View {
                         .foregroundStyle(Color("TextColor"))
                 }
                 ToolbarItem{
-                    Image(systemName: "plus")
-                        .font(.title2)
-                        .bold()
-                        .foregroundStyle(Color("TextColor"))
+                    NavigationLink(destination: CreateEvent()){
+                        Image(systemName: "plus")
+                            .font(.title2)
+                            .bold()
+                            .foregroundStyle(Color("TextColor"))
+                    }
                 }
             }
         }

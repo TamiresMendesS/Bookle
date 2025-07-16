@@ -23,10 +23,12 @@ struct ShelfView: View {
                         .foregroundStyle(Color("TextColor"))
                 }
                 ToolbarItem{
-                    Image(systemName: "plus")
-                        .font(.title2)
-                        .bold()
-                        .foregroundStyle(Color("TextColor"))
+                    NavigationLink(destination: CreateBook()){
+                        Image(systemName: "plus")
+                            .font(.title2)
+                            .bold()
+                            .foregroundStyle(Color("TextColor"))
+                    }
                 }
             }
         }
