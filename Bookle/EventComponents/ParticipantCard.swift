@@ -14,9 +14,11 @@ struct ParticipantCard: View {
                 .frame(width: 364, height: 48)
                 .foregroundStyle(Color("TextColor"))
             HStack{
-                Text("Tamires")
-                Text("A Casa de Hades")
+                Text("Tamires") //nome do participante
+                Text("A Casa de Hades") //sugestão
             }
+            .foregroundStyle(Color("InvertedTextColor"))
+            .bold()
         }
     }
 }

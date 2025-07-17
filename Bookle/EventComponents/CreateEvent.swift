@@ -7,7 +7,9 @@
 import SwiftUI
 
 struct CreateEvent: View {
-    @State var texto: String = ""
+    @State var eventTitle: String = ""
+    @State var eventDescription: String = ""
+    @State var date = Date()
     
     var body: some View{
         NavigationStack{
@@ -17,21 +19,21 @@ struct CreateEvent: View {
                 VStack(alignment: .leading){
                     
                     Text("Título do Evento:")
-                    TextField("", text: $texto)
+                    TextField("", text: $eventTitle)
                         .textFieldStyle(CustomTextField.CustomizedField())
                         .previewLayout(.sizeThatFits)
                         .foregroundStyle(Color("TextColor"))
                         .padding(.bottom, 16)
                     
-                    Text("Data:")
-                    TextField("", text: $texto)
-                        .textFieldStyle(CustomTextField.CustomizedField())
-                        .previewLayout(.sizeThatFits)
-                        .foregroundStyle(Color("TextColor"))
-                        .padding(.bottom, 16)
+                    DatePicker(
+                        "Data e Hora:",
+                        selection: $date,
+                        displayedComponents: [.date, .hourAndMinute]
+                    )
+                    .datePickerStyle(.automatic)
                     
                     Text("Descrição:")
-                    TextField("", text: $texto)
+                    TextField("", text: $eventDescription)
                         .textFieldStyle(CustomTextField.CustomizedField())
                         .previewLayout(.sizeThatFits)
                         .foregroundStyle(Color("TextColor"))
@@ -49,7 +51,7 @@ struct CreateEvent: View {
                 Button{
                 } label: {
                     Text("OK")
-                        .foregroundStyle(Color("TextColor"))
+                        .foregroundStyle(Color("AccentColor"))
                 }
             }
         }

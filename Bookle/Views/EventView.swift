@@ -18,15 +18,23 @@ struct EventView: View {
                         Image(systemName: "bell")
                         Text("Eventos marcados")
                     }
+                    EventCard()
+                    
                     HStack{
                         Image(systemName: "person.3")
                         Text("Gerenciar grupo de leitura")
-                        Image(systemName: "plus")
+                        Button{
+                            //talvez subir uma sheet?
+                        } label: {
+                            Image(systemName: "plus")
+                                .bold()
+                        }
                     }
                     ParticipantCard()
                     HStack{
                         Image(systemName: "shippingbox")
-                        Text("Sortear sugestões de leitura") //tornar botão
+                        Text("Sortear sugestões de leitura")
+                            .underline()
                     }
                 }
                 .foregroundStyle(Color("TextColor"))
