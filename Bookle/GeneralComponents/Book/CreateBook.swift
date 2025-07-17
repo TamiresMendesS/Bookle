@@ -8,6 +8,13 @@ import PhotosUI
 import SwiftUI
 
 struct CreateBook: View {
+    @ObservedObject var viewModel: ContentViewModel
+    @Environment(\.dismiss) var dismiss
+    
+    @State var title: String = ""
+    @State var author: String = ""
+    @State var chapters: Int = 0
+    
     @State var pickerImage: PhotosPickerItem?
     @State var selectedImage: UIImage?
     
@@ -23,21 +30,21 @@ struct CreateBook: View {
                         .padding(.bottom, 16)
                     
                     Text("Título do Livro:")
-                    TextField("", text: $texto)
+                    TextField("", text: $title)
                         .textFieldStyle(CustomTextField.CustomizedField())
                         .previewLayout(.sizeThatFits)
                         .foregroundStyle(Color("TextColor"))
                         .padding(.bottom, 16)
                     
                     Text("Escritor(a):")
-                    TextField("", text: $texto)
+                    TextField("", text: $author)
                         .textFieldStyle(CustomTextField.CustomizedField())
                         .previewLayout(.sizeThatFits)
                         .foregroundStyle(Color("TextColor"))
                         .padding(.bottom, 16)
                     
                     Text("Quantidade de Capítulos:")
-                    TextField("", text: $texto)
+                    TextField("", value: $chapters, formatter: numberFormatter)
                         .textFieldStyle(CustomTextField.CustomizedField())
                         .previewLayout(.sizeThatFits)
                         .foregroundStyle(Color("TextColor"))
@@ -51,6 +58,8 @@ struct CreateBook: View {
         .toolbar{
             ToolbarItem(placement: .topBarTrailing) {
                 Button{
+                    viewModel.createBook(bookTitle: title, bookAuthor: author, bookChapters: chapters)
+                    dismiss()
                 } label: {
                     Text("OK")
                         .foregroundStyle(Color("TextColor"))
@@ -58,8 +67,15 @@ struct CreateBook: View {
             }
         }
     }
+    
+    let numberFormatter: NumberFormatter = {
+        let formatter = NumberFormatter()
+        formatter.zeroSymbol = ""
+        return formatter
+    }()
+    
 }
 
 #Preview {
-    CreateBook()
+    CreateBook(viewModel: ContentViewModel())
 }

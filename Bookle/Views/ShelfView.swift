@@ -23,7 +23,7 @@ struct ShelfView: View {
                         .foregroundStyle(Color("TextColor"))
                 }
                 ToolbarItem{
-                    NavigationLink(destination: CreateBook()){
+                    NavigationLink(destination: CreateBook(viewModel: ContentViewModel())){
                         Image(systemName: "plus")
                             .font(.title2)
                             .bold()
