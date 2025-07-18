@@ -8,7 +8,7 @@ import PhotosUI
 import SwiftUI
 
 struct CreateBook: View {
-    @ObservedObject var viewModel: ContentViewModel
+    @ObservedObject var viewModel = ContentViewModel()
     @Environment(\.dismiss) var dismiss
     
     @State var title: String = ""
@@ -77,5 +77,5 @@ struct CreateBook: View {
 }
 
 #Preview {
-    CreateBook(viewModel: ContentViewModel())
+    CreateBook()
 }

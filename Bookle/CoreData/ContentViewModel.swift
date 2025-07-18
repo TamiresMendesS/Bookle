@@ -18,7 +18,6 @@ class ContentViewModel: ObservableObject{
     func createBook(bookTitle: String, bookAuthor: String, bookChapters: Int){
         let result = CoreDataController.shared.createBook(bookTitle: bookTitle, bookAuthor: bookAuthor, bookChapters: bookChapters)
         self.books.append(result)
-        print(result)
     }
     
     func deleteBook(_ book: Books){
