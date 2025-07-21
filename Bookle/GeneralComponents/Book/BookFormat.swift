@@ -11,10 +11,10 @@ struct BookFormat: View {
         ZStack{
             RoundedRectangle(cornerRadius: 4)
                 .frame(width: 88, height: 120)
-                .foregroundStyle(.blue)
+                .foregroundStyle(.gray)
             RoundedRectangle(cornerRadius: 4) //aqui vem a foto da capa
                 .frame(width: 88, height: 120)
-                .foregroundStyle(.gray)
+                .foregroundStyle(.blue)
                 .padding(.trailing, 24)
                 .padding(.bottom, 16)
         }    
