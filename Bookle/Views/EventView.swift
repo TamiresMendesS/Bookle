@@ -8,6 +8,14 @@
 import SwiftUI
 
 struct EventView: View {
+    @StateObject var viewModel = ContentViewModel()
+    
+    let columns = [
+        GridItem(.flexible()),
+        GridItem(.flexible()),
+        GridItem(.flexible()),
+    ]
+    
     var body: some View{
         NavigationStack{
             ZStack{
@@ -15,13 +23,22 @@ struct EventView: View {
                     .ignoresSafeArea()
                 VStack(alignment: .leading){
                     HStack{
-                        Image(systemName: "bell")
+                        Image(systemName: "bell.fill")
                         Text("Eventos marcados")
                     }
-                    EventCard()
+                    VStack{
+                        ScrollView{
+                            ForEach(viewModel.events.suffix(5).reversed()){event in
+                                EventCard(title: event.eventTitle ?? "", date: event.eventDate ?? Date.now)
+                            }
+                        }
+                    }
+                    .onAppear{
+                        viewModel.getEvents()
+                    }
                     
                     HStack{
-                        Image(systemName: "person.3")
+                        Image(systemName: "person.3.fill")
                         Text("Gerenciar grupo de leitura")
                         Button{
                             //talvez subir uma sheet?
@@ -32,7 +49,7 @@ struct EventView: View {
                     }
                     ParticipantCard()
                     HStack{
-                        Image(systemName: "shippingbox")
+                        Image(systemName: "shippingbox.fill")
                         Text("Sortear sugestões de leitura")
                             .underline()
                     }

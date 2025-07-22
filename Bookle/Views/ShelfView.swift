@@ -22,23 +22,13 @@ struct ShelfView: View {
                 Color("BackgroundColor")
                     .ignoresSafeArea()
                 
-//                LazyVGrid(columns: columns){
-//                        GridRow{
-//                            ForEach() { _ in
-//                                BookFormat()
-//                            }
-//                    }
-//                }
-                
-//                VStack{
-//                    ForEach(viewModel.books.suffix(5).reversed()){book in
-//                        BookFormat()
-//                    }
-//                }
-//                .onAppear{
-//                    viewModel.getBook()
-//                }
-                
+                LazyVGrid(columns: columns){
+                        GridRow{
+                            ForEach(viewModel.books) { book in
+                                BookFormat()
+                            }
+                    }
+                }
             }
             .toolbar{
                 ToolbarItem(placement: .navigation){

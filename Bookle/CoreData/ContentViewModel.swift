@@ -10,6 +10,9 @@ import CoreData
 
 class ContentViewModel: ObservableObject{
     @Published var books: [Books] = []
+    @Published var events: [Events] = []
+    
+    //MARK: - BOOKS RELATED
     
     func getBook(){
         books = CoreDataController.shared.fetchAllBooks()
@@ -22,5 +25,20 @@ class ContentViewModel: ObservableObject{
     
     func deleteBook(_ book: Books){
         CoreDataController.shared.deleteBook(book)
+    }
+    
+    //MARK: - EVENTS RELATED
+    
+    func getEvents(){
+        events = CoreDataController.shared.fetchAllEvents()
+    }
+    
+    func createEvent(eventTitle: String, eventDesc: String, eventDate: Date){
+        let result = CoreDataController.shared.createEvent(eventTitle: eventTitle, eventDesc: eventDesc, eventDate: eventDate)
+        self.events.append(result)
+    }
+    
+    func deleteEvent(_ event: Events){
+        CoreDataController.shared.deleteEvent(event)
     }
 }

@@ -7,19 +7,22 @@
 import SwiftUI
 
 struct EventCard: View {
+    @State var title: String = ""
+    @State var date = Date()
+    
     var body: some View{
         HStack{
             ZStack{
                 RoundedRectangle(cornerRadius: 4)
                     .frame(width: 160, height: 48)
-                    .foregroundStyle(Color("TextColor"))
-                Text("Desc") //descrição do evento
+                    .foregroundStyle(Color("TextColorAlt"))
+                Text(title)
             }
             ZStack{
                 RoundedRectangle(cornerRadius: 4)
                     .frame(width: 160, height: 48)
-                    .foregroundStyle(Color("TextColor"))
-                Text("Data e hora") //data e hora
+                    .foregroundStyle(Color("TextColorAlt"))
+                Text(date.formatted(.iso8601.day().month().year()))
             }
         }
         .foregroundStyle(Color("InvertedTextColor"))
@@ -28,5 +31,5 @@ struct EventCard: View {
 }
 
 #Preview {
-    EventCard()
+    EventCard(title: "", date: Date.now)
 }

@@ -33,26 +33,26 @@ struct CreateBook: View {
                     TextField("", text: $title)
                         .textFieldStyle(CustomTextField.CustomizedField())
                         .previewLayout(.sizeThatFits)
-                        .foregroundStyle(Color("TextColor"))
+                        .foregroundStyle(Color("TextColorAlt"))
                         .padding(.bottom, 16)
                     
                     Text("Escritor(a):")
                     TextField("", text: $author)
                         .textFieldStyle(CustomTextField.CustomizedField())
                         .previewLayout(.sizeThatFits)
-                        .foregroundStyle(Color("TextColor"))
+                        .foregroundStyle(Color("TextColorAlt"))
                         .padding(.bottom, 16)
                     
                     Text("Quantidade de Capítulos:")
                     TextField("", value: $chapters, formatter: numberFormatter)
                         .textFieldStyle(CustomTextField.CustomizedField())
                         .previewLayout(.sizeThatFits)
-                        .foregroundStyle(Color("TextColor"))
+                        .foregroundStyle(Color("TextColorAlt"))
                         .padding(.bottom, 16)
                 }
                 .padding()
             }
-            .foregroundStyle(Color("TextColor"))
+            .foregroundStyle(Color("TextColorAlt"))
             .bold()
         }
         .toolbar{

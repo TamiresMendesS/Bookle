@@ -21,7 +21,7 @@ struct CustomTextField: View {
                 .padding()
                         .overlay(alignment: .leading){
                             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .stroke(Color("TextColor"), lineWidth: 2)
+                                .stroke(Color("TextColorAlt"), lineWidth: 2)
                                 .frame(width: 360, height: 60)
                         }
                     }

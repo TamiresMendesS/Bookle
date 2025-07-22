@@ -7,6 +7,9 @@
 import SwiftUI
 
 struct CreateEvent: View {
+    @ObservedObject var viewModel = ContentViewModel()
+    @Environment(\.dismiss) var dismiss
+    
     @State var eventTitle: String = ""
     @State var eventDescription: String = ""
     @State var date = Date()
@@ -27,7 +30,7 @@ struct CreateEvent: View {
                     
                     DatePicker(
                         "Data e Hora:",
-                        selection: $date,
+                        selection: $date, in: (Date.now...),
                         displayedComponents: [.date, .hourAndMinute]
                     )
                     .datePickerStyle(.automatic)
@@ -49,6 +52,8 @@ struct CreateEvent: View {
         .toolbar{
             ToolbarItem(placement: .topBarTrailing) {
                 Button{
+                    viewModel.createEvent(eventTitle: eventTitle, eventDesc: eventDescription, eventDate: date)
+                    dismiss()
                 } label: {
                     Text("OK")
                         .foregroundStyle(Color("AccentColor"))

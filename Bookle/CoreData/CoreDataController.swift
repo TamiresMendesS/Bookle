@@ -36,6 +36,8 @@ class CoreDataController: ObservableObject{
         }
     }
     
+    //MARK: - BOOKS RELATED
+    
     func createBook(bookTitle: String, bookAuthor: String, bookChapters: Int) -> Books{
         let book = Books(context: viewContext)
         
@@ -63,6 +65,38 @@ class CoreDataController: ObservableObject{
     
     func deleteBook(_ book: Books){
         viewContext.delete(book)
+        saveContext()
+    }
+    
+    //MARK: - EVENTS RELATED
+    
+    func createEvent(eventTitle: String, eventDesc: String, eventDate: Date) -> Events{
+        let event = Events(context: viewContext)
+        
+        event.id = UUID()
+        event.eventTitle = eventTitle
+        event.eventDesc = eventDesc
+        event.eventDate = eventDate
+        
+        saveContext()
+        return event
+    }
+    
+    func fetchAllEvents() -> [Events] {
+        let fetchRequest: NSFetchRequest<Events> = Events.fetchRequest()
+        
+        do{
+            let result = try viewContext.fetch(fetchRequest)
+            saveContext()
+            return result
+        } catch {
+            print("Error fetching Books: \(error.localizedDescription)")
+            return[]
+        }
+    }
+    
+    func deleteEvent(_ event: Events){
+        viewContext.delete(event)
         saveContext()
     }
     

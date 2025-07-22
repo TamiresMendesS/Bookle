@@ -7,6 +7,8 @@
 import SwiftUI
 
 struct BookFormat: View {
+    @StateObject var viewModel = ContentViewModel()
+    
     var body: some View{
         ZStack{
             RoundedRectangle(cornerRadius: 4)
@@ -17,7 +19,7 @@ struct BookFormat: View {
                 .foregroundStyle(.blue)
                 .padding(.trailing, 24)
                 .padding(.bottom, 16)
-        }    
+        }
     }
 }
 
