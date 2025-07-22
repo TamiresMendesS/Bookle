@@ -10,11 +10,10 @@ import SwiftUI
 struct EventView: View {
     @StateObject var viewModel = ContentViewModel()
     
-    let columns = [
-        GridItem(.flexible()),
-        GridItem(.flexible()),
-        GridItem(.flexible()),
-    ]
+//    let columns = [
+//        GridItem(.fixed(4)),
+//        GridItem(.fixed(4)),
+//    ]
     
     var body: some View{
         NavigationStack{
@@ -26,6 +25,20 @@ struct EventView: View {
                         Image(systemName: "bell.fill")
                         Text("Eventos marcados")
                     }
+                    
+//                    ScrollView{
+//                        LazyVGrid(columns: columns){
+//                                ForEach(viewModel.events) { event in
+//                                    EventCard()
+//                            }
+//                        }
+//                    }
+//                    .onAppear{
+//                        viewModel.getEvents()
+//                    }
+                    //dividir o EventCard em dois
+                    
+                    
                     VStack{
                         ScrollView{
                             ForEach(viewModel.events.suffix(5).reversed()){event in
@@ -37,17 +50,11 @@ struct EventView: View {
                         viewModel.getEvents()
                     }
                     
-                    HStack{
-                        Image(systemName: "person.3.fill")
-                        Text("Gerenciar grupo de leitura")
-                        Button{
-                            //talvez subir uma sheet?
-                        } label: {
-                            Image(systemName: "plus")
-                                .bold()
-                        }
-                    }
-                    ParticipantCard()
+//                    HStack{
+//                        Image(systemName: "person.3.fill")
+//                        Text("Gerenciar grupo de leitura")
+//                    }
+//                    ParticipantCard()
                     HStack{
                         Image(systemName: "shippingbox.fill")
                         Text("Sortear sugestões de leitura")

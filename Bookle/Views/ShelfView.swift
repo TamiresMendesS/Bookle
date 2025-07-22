@@ -21,13 +21,17 @@ struct ShelfView: View {
             ZStack{
                 Color("BackgroundColor")
                     .ignoresSafeArea()
-                
-                LazyVGrid(columns: columns){
+                ScrollView{
+                    LazyVGrid(columns: columns){
                         GridRow{
                             ForEach(viewModel.books) { book in
                                 BookFormat()
                             }
+                        }
                     }
+                }
+                .onAppear{
+                    viewModel.getBook()
                 }
             }
             .toolbar{

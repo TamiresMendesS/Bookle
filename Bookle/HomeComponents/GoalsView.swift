@@ -23,15 +23,6 @@ struct GoalsView: View {
                 CreateGoal()
             }
         }
-        .toolbar{
-            ToolbarItem(placement: .topBarTrailing) {
-                Button{
-                } label: {
-                    Text("OK")
-                        .foregroundStyle(Color("TextColor"))
-                }
-            }
-        }
     }
 }
 

@@ -90,13 +90,44 @@ class CoreDataController: ObservableObject{
             saveContext()
             return result
         } catch {
-            print("Error fetching Books: \(error.localizedDescription)")
+            print("Error fetching Events: \(error.localizedDescription)")
             return[]
         }
     }
     
     func deleteEvent(_ event: Events){
         viewContext.delete(event)
+        saveContext()
+    }
+    
+    //MARK: - GOALS RELATED
+    
+    func createGoal(goalNote: String, booksAmount: Int, goalDate: Date) -> Goals {
+        let goal = Goals(context: viewContext)
+        
+        goal.goalNote = goalNote
+        goal.booksAmount = Int16(booksAmount)
+        goal.goalDate = goalDate
+        
+        saveContext()
+        return goal
+    }
+    
+    func fetchAllGoals() -> [Goals] {
+        let fetchRequest: NSFetchRequest<Goals> = Goals.fetchRequest()
+        
+        do{
+            let result = try viewContext.fetch(fetchRequest)
+            saveContext()
+            return result
+        } catch {
+            print("Error fetching Goals: \(error.localizedDescription)")
+            return[]
+        }
+    }
+    
+    func deleteGoal(_ goal: Goals){
+        viewContext.delete(goal)
         saveContext()
     }
     
