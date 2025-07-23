@@ -10,7 +10,7 @@ struct ProgressContent: View {
     var body: some View{
         List{
             Section{
-                Text("Dias lidos: ")
+                Text("Livros adicionados: ")
                 Text("Finalizados: ")
                 Text("Em andamento: ")
                 Text("Metas concluídas: ")

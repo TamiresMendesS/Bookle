@@ -3,6 +3,7 @@
     <entity name="Books" representedClassName="Books" syncable="YES" codeGenerationType="class">
         <attribute name="bookAuthor" optional="YES" attributeType="String"/>
         <attribute name="bookChapters" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="bookCoverImg" optional="YES" attributeType="Binary"/>
         <attribute name="bookTitle" optional="YES" attributeType="String"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
     </entity>

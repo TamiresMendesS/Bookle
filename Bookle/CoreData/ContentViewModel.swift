@@ -4,7 +4,7 @@
 //
 //  Created by Tamires Mendes da Silva on 17/07/25.
 //
-
+import PhotosUI
 import Foundation
 import CoreData
 
@@ -19,8 +19,8 @@ class ContentViewModel: ObservableObject{
         books = CoreDataController.shared.fetchAllBooks()
     }
     
-    func createBook(bookTitle: String, bookAuthor: String, bookChapters: Int){
-        let result = CoreDataController.shared.createBook(bookTitle: bookTitle, bookAuthor: bookAuthor, bookChapters: bookChapters)
+    func createBook(bookTitle: String, bookAuthor: String, bookChapters: Int, bookCoverImg: UIImage){
+        let result = CoreDataController.shared.createBook(bookTitle: bookTitle, bookAuthor: bookAuthor, bookChapters: bookChapters, bookCoverImg: bookCoverImg)
         self.books.append(result)
     }
     

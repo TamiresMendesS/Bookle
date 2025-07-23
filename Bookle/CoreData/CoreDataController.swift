@@ -4,7 +4,7 @@
 //
 //  Created by Tamires Mendes da Silva on 17/07/25.
 //
-
+import PhotosUI
 import Foundation
 import CoreData
 
@@ -38,13 +38,14 @@ class CoreDataController: ObservableObject{
     
     //MARK: - BOOKS RELATED
     
-    func createBook(bookTitle: String, bookAuthor: String, bookChapters: Int) -> Books{
+    func createBook(bookTitle: String, bookAuthor: String, bookChapters: Int, bookCoverImg: UIImage) -> Books{
         let book = Books(context: viewContext)
         
         book.id = UUID()
         book.bookTitle = bookTitle
         book.bookAuthor = bookAuthor
         book.bookChapters = Int16(bookChapters)
+        book.bookCoverImg = bookCoverImg.jpegData(compressionQuality: 1.0)
         
         saveContext()
         return book

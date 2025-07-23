@@ -14,25 +14,30 @@ import SwiftUI
 //    }
 //}
 
+//TODO: - comparar a quantidade de livros adicionadas com os livros da meta e mudar a plantinha de acordo com a comparação
 
 struct GoalProgress: View {
-    var flowerImg: [String] = [
-        "fase1",
-        "fase2",
-        "fase3",
-        "fase4",
-        "fase5",
-        "fase6"
-    ]
+//    var flowerImg: [String] = [
+//        "fase1",
+//        "fase2",
+//        "fase3",
+//        "fase4",
+//        "fase5",
+//        "fase6"
+//    ]
     
     var body: some View{
         
     }
     
-    func progress(_ pro: String?) -> Float{
+    func progress(_ pro: String?){
         
+    
         
-        
-        return 2.2
+        //return 2.2
     }
+}
+
+#Preview {
+    GoalProgress()
 }

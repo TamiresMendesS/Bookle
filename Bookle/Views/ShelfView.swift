@@ -25,11 +25,14 @@ struct ShelfView: View {
                     LazyVGrid(columns: columns){
                         GridRow{
                             ForEach(viewModel.books) { book in
-                                BookFormat()
+                                BookFormat(books: book)
                             }
                         }
                     }
+                    .padding(.leading, 16)
                 }
+                .padding()
+                .scrollIndicators(.hidden)
                 .onAppear{
                     viewModel.getBook()
                 }

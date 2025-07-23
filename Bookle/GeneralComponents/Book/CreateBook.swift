@@ -15,10 +15,6 @@ struct CreateBook: View {
     @State var author: String = ""
     @State var chapters: Int = 0
     
-    @State var pickerImage: PhotosPickerItem?
-    @State var selectedImage: UIImage?
-    
-    @State var texto: String = ""
     var body: some View{
         NavigationStack{
             ZStack{
@@ -58,7 +54,7 @@ struct CreateBook: View {
         .toolbar{
             ToolbarItem(placement: .topBarTrailing) {
                 Button{
-                    viewModel.createBook(bookTitle: title, bookAuthor: author, bookChapters: chapters)
+                    viewModel.createBook(bookTitle: title, bookAuthor: author, bookChapters: chapters, bookCoverImg: (BookCover().selectedImage ?? UIImage(systemName: "heart"))!)
                     dismiss()
                 } label: {
                     Text("OK")
