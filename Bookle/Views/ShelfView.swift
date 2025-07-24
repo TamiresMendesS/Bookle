@@ -9,6 +9,7 @@ import SwiftUI
 struct ShelfView: View {
     @StateObject var viewModel = ContentViewModel()
     @State var searchableText = ""
+   // @ObservedObject var books: Books
     
     let columns = [
         GridItem(.flexible()),
@@ -25,7 +26,27 @@ struct ShelfView: View {
                     LazyVGrid(columns: columns){
                         GridRow{
                             ForEach(viewModel.books) { book in
-                                BookFormat(books: book)
+//                                VStack{
+//                                    VStack{
+//                                        ZStack{
+//                                            RoundedRectangle(cornerRadius: 4)
+//                                                .frame(width: 88, height: 120)
+//                                                .foregroundStyle(.gray)
+//                                            let imgCover = UIImage(data: books.bookCoverImg!)
+//                                            Image(uiImage: imgCover!)
+//                                                .resizable()
+//                                                .frame(width: 88, height: 120)
+//                                                .padding(.trailing, 24)
+//                                                .padding(.bottom, 16)
+//                                        }
+//                                        Text(books.bookTitle ?? "Sem Título")
+//                                            .lineLimit(1)
+//                                            .padding(.horizontal)
+//                                            .padding(.pi)
+//                                    }
+//                                    
+//                                    
+//                                }
                             }
                         }
                     }
@@ -59,5 +80,7 @@ struct ShelfView: View {
 }
 
 #Preview {
+    //@Previewable @StateObject var books = Books()
+    
     ShelfView()
 }

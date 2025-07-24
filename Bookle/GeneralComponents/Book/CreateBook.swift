@@ -21,9 +21,9 @@ struct CreateBook: View {
                 Color("BackgroundColor")
                     .ignoresSafeArea()
                 VStack(alignment: .leading){
-                    BookCover()
-                        .padding(.leading, 116)
-                        .padding(.bottom, 16)
+//                    BookCover()
+//                        .padding(.leading, 116)
+//                        .padding(.bottom, 16)
                     
                     Text("Título do Livro:")
                     TextField("", text: $title)

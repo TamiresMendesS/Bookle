@@ -46,7 +46,7 @@ class CoreDataController: ObservableObject{
         book.bookAuthor = bookAuthor
         book.bookChapters = Int16(bookChapters)
         book.bookCoverImg = bookCoverImg.jpegData(compressionQuality: 1.0)
-        
+        //UIImage(data: book.bookCoverImg ?? UIImage(data: nil))
         saveContext()
         return book
     }
