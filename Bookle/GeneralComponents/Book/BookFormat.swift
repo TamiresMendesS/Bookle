@@ -30,9 +30,9 @@ struct BookFormat: View {
                             .padding(.horizontal)
                             .padding(.pi)
                     }
-            }
-            .onAppear{
-                viewModel.getBook()
+                    .onAppear{
+                        viewModel.getBook()
+                    }
             }
         }
     }

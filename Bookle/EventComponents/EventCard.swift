@@ -6,7 +6,7 @@
 //
 import SwiftUI
 import UserNotifications
-//TODO: - NÃO TÁ PEGANDO A VARIÁVEL DA DATA
+
 struct EventCard: View {
     @State var title: String = ""
     @State var date = Date()
@@ -26,8 +26,8 @@ struct EventCard: View {
                     .padding(.trailing, 120)
                 
                 VStack{
-                    Text(Date.now.formatted(date: .abbreviated, time: .omitted))
-                    Text(Date.now.formatted(date: .omitted, time: .shortened))
+                    Text(date.formatted(date: .abbreviated, time: .omitted))
+                    Text(date.formatted(date: .omitted, time: .shortened))
                 }
                 .fontWeight(.heavy)
                 .padding(.leading, 120)
@@ -37,6 +37,16 @@ struct EventCard: View {
                 UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { sucess, error in
                     if sucess{
                         print("All set!")
+                        let content = UNMutableNotificationContent()
+                        content.title = "Hora do Evento!"
+                        content.subtitle = "Está na hora do seu evento começar!"
+                        content.sound = UNNotificationSound.defaultRingtone
+                        
+                        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)
+                        
+                        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
+                        
+                        UNUserNotificationCenter.current().add(request)
                     } else if let error {
                         print(error.localizedDescription)
                     }
@@ -46,6 +56,7 @@ struct EventCard: View {
                     .resizable()
                     .frame(width: 36, height: 36)
                     .foregroundStyle(Color("TextColor"))
+                    .padding()
             }
         }
     }

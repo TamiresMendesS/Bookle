@@ -33,7 +33,6 @@ struct ShelfView: View {
 //                                            let imgCover = UIImage(data: book.bookCoverImg!)
 //                                            Image(uiImage: imgCover!)
 //                                                .resizable()
-//                                                //.scaledToFit()
 //                                                .frame(width: 88, height: 120)
 //                                                .padding(.trailing, 24)
 //                                                .padding(.bottom, 16)
