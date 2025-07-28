@@ -5,29 +5,48 @@
 //  Created by Tamires Mendes da Silva on 17/07/25.
 //
 import SwiftUI
-
+import UserNotifications
+//TODO: - NÃO TÁ PEGANDO A VARIÁVEL DA DATA
 struct EventCard: View {
     @State var title: String = ""
     @State var date = Date()
     
     var body: some View{
-        VStack{
-            HStack{
-                ZStack{
-                    RoundedRectangle(cornerRadius: 4)
-                        .frame(width: 160, height: 48)
-                        .foregroundStyle(Color("TextColorAlt"))
-                    Text(title)
+        HStack{
+            ZStack{
+                RoundedRectangle(cornerRadius: 4)
+                    .frame(width: 296, height: 62)
+                    .foregroundStyle(Color("TextColorAlt"))
+                    .border(Color("BorderColor"), width: 7)
+                
+                Text(title)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .frame(width: 128)
+                    .padding(.trailing, 120)
+                
+                VStack{
+                    Text(Date.now.formatted(date: .abbreviated, time: .omitted))
+                    Text(Date.now.formatted(date: .omitted, time: .shortened))
                 }
-                ZStack{
-                    RoundedRectangle(cornerRadius: 4)
-                        .frame(width: 160, height: 48)
-                        .foregroundStyle(Color("TextColorAlt"))
-                    Text(date.formatted(.iso8601.day().month().year()))
-                }
+                .fontWeight(.heavy)
+                .padding(.leading, 120)
             }
             .foregroundStyle(Color("InvertedTextColor"))
-            .bold()
+            Button {
+                UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { sucess, error in
+                    if sucess{
+                        print("All set!")
+                    } else if let error {
+                        print(error.localizedDescription)
+                    }
+                }
+            } label: {
+                Image(systemName: "bell")
+                    .resizable()
+                    .frame(width: 36, height: 36)
+                    .foregroundStyle(Color("TextColor"))
+            }
         }
     }
 }

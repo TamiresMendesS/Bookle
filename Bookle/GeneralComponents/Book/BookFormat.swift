@@ -6,15 +6,13 @@
 //
 import SwiftUI
 import PhotosUI
-
+//TODO: TEM ALGUMA COISA ERRADA AQUI
 struct BookFormat: View {
-   //@ObservedObject var books: Books
     @StateObject var viewModel = ContentViewModel()
     
     var body: some View{
         ForEach(viewModel.books, id: \.id){ book in
             NavigationLink(destination: BookView(book: book)){
-                VStack{
                     VStack{
                         ZStack{
                             RoundedRectangle(cornerRadius: 4)
@@ -32,19 +30,16 @@ struct BookFormat: View {
                             .padding(.horizontal)
                             .padding(.pi)
                     }
-                }
+            }
+            .onAppear{
+                viewModel.getBook()
             }
         }
-//        .onAppear{
-//            viewModel.getBook()
-//        }
     }
 }
 
-//#Preview {
-//    @Previewable @StateObject var books = Books()
-//
-//    BookFormat(books: books)
-//}
+#Preview {
+    BookFormat()
+}
 
 

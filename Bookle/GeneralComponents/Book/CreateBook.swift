@@ -30,10 +30,6 @@ struct CreateBook: View {
                             Image(uiImage: (selectedImage)!)
                                 .resizable()
                                 .frame(width: 125, height: 192)
-                        } else {
-                            Image("defaultCover")
-                                .resizable()
-                                .frame(width: 125, height: 192)
                         }
                         
                         

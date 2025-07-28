@@ -14,16 +14,12 @@ struct BookCover: View {
     var body: some View{
         VStack{
             ZStack{
-//                ZStack{
-//                    Rectangle()
-//                        .frame(width: 125, height: 192)
-//                        .foregroundStyle(Color("BrownDetail"))
-//                    Image(systemName: "photo.badge.plus.fill")
-//                        .foregroundStyle(.white)
-//                        .font(.system(size: 56))
-//                }
                 if selectedImage != nil{
                     Image(uiImage: (selectedImage)!)
+                        .resizable()
+                        .frame(width: 125, height: 192)
+                } else {
+                    Image("defaultCover")
                         .resizable()
                         .frame(width: 125, height: 192)
                 }

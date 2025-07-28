@@ -24,34 +24,32 @@ struct ShelfView: View {
                 ScrollView{
                     LazyVGrid(columns: columns){
                             ForEach(viewModel.books, id: \.id) { book in
-                                //BookFormat()
-                                    VStack{
-                                        ZStack{
-                                            RoundedRectangle(cornerRadius: 4)
-                                                .frame(width: 88, height: 120)
-                                                .foregroundStyle(.gray)
-                                            let imgCover = UIImage(data: book.bookCoverImg!)
-                                            Image(uiImage: imgCover!)
-                                                .resizable()
-                                                .scaledToFit()
-                                                .frame(width: 88, height: 120)
-                                                .padding(.trailing, 24)
-                                                .padding(.bottom, 16)
-                                        }
-                                        Text(book.bookTitle ?? "Sem Título")
-                                            .lineLimit(1)
-                                            .padding(.horizontal)
-                                            .padding(.pi)
-                                    }       
+                                BookFormat()
+//                                    VStack{
+//                                        ZStack{
+//                                            RoundedRectangle(cornerRadius: 4)
+//                                                .frame(width: 88, height: 120)
+//                                                .foregroundStyle(.gray)
+//                                            let imgCover = UIImage(data: book.bookCoverImg!)
+//                                            Image(uiImage: imgCover!)
+//                                                .resizable()
+//                                                //.scaledToFit()
+//                                                .frame(width: 88, height: 120)
+//                                                .padding(.trailing, 24)
+//                                                .padding(.bottom, 16)
+//                                        }
+//                                        Text(book.bookTitle ?? "Sem Título")
+//                                            .lineLimit(1)
+//                                            .padding(.horizontal)
+//                                            .padding(.pi)
+//                                    }       
                             }
                     }
                     .padding(.leading, 16)
                 }
                 .padding()
                 .scrollIndicators(.hidden)
-                .onAppear{
-                    viewModel.getBook()
-                }
+                .onAppear(perform: viewModel.getBook)
             }
             .toolbar{
                 ToolbarItem(placement: .navigation){

@@ -46,7 +46,7 @@ class CoreDataController: ObservableObject{
         book.bookAuthor = bookAuthor
         book.bookChapters = Int16(bookChapters)
         book.bookCoverImg = bookCoverImg.jpegData(compressionQuality: 1.0)
-       
+       print(book)
         saveContext()
         return book
     }
@@ -78,7 +78,7 @@ class CoreDataController: ObservableObject{
         event.eventTitle = eventTitle
         event.eventDesc = eventDesc
         event.eventDate = eventDate
-        
+
         saveContext()
         return event
     }
