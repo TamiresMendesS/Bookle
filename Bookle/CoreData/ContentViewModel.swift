@@ -12,6 +12,7 @@ class ContentViewModel: ObservableObject{
     @Published var books: [Books] = []
     @Published var events: [Events] = []
     @Published var goals: [Goals] = []
+    @Published var participants: [Participants] = []
     
     //MARK: - BOOKS RELATED
     
@@ -56,5 +57,20 @@ class ContentViewModel: ObservableObject{
     
     func deleteGoal(_ goal: Goals){
         CoreDataController.shared.deleteGoal(goal)
+    }
+    
+    //MARK: - PARTICIPANTS RELATED
+    
+    func getParticipants(){
+        participants = CoreDataController.shared.fetchAllParticipants()
+    }
+    
+    func createParticipant(name: String, sugestion: String){
+        let result = CoreDataController.shared.createParticipant(name: name, sugestion: sugestion)
+        self.participants.append(result)
+    }
+    
+    func deleteParticipant(_ participant: Participants){
+        CoreDataController.shared.deleteParticipant(participant)
     }
 }

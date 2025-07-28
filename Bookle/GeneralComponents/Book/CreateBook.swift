@@ -11,6 +11,9 @@ struct CreateBook: View {
     @ObservedObject var viewModel = ContentViewModel()
     @Environment(\.dismiss) var dismiss
     
+    @State var pickerImage: PhotosPickerItem?
+    @State var selectedImage: UIImage?
+    
     @State var title: String = ""
     @State var author: String = ""
     @State var chapters: Int = 0
@@ -21,9 +24,34 @@ struct CreateBook: View {
                 Color("BackgroundColor")
                     .ignoresSafeArea()
                 VStack(alignment: .leading){
-//                    BookCover()
-//                        .padding(.leading, 116)
-//                        .padding(.bottom, 16)
+                    //BookCover()
+                    VStack{
+                        if selectedImage != nil{
+                            Image(uiImage: (selectedImage)!)
+                                .resizable()
+                                .frame(width: 125, height: 192)
+                        } else {
+                            Image("defaultCover")
+                                .resizable()
+                                .frame(width: 125, height: 192)
+                        }
+                        
+                        
+                        PhotosPicker(selection: $pickerImage, matching: .images){
+                            Text("Adicionar imagem")
+                        }
+                        
+                        .onChange(of: pickerImage) { oldValue, newValue in
+                            Task{
+                                guard let imageData = try await pickerImage?.loadTransferable(type: Data.self) else { return }
+                                guard let inputImage = UIImage(data: imageData) else { return }
+                                selectedImage = inputImage
+                            }
+                        }
+                    }
+                    
+                        .padding(.leading, 116)
+                        .padding(.bottom, 16)
                     
                     Text("Título do Livro:")
                     TextField("", text: $title)
@@ -54,7 +82,7 @@ struct CreateBook: View {
         .toolbar{
             ToolbarItem(placement: .topBarTrailing) {
                 Button{
-                    viewModel.createBook(bookTitle: title, bookAuthor: author, bookChapters: chapters, bookCoverImg: (BookCover().selectedImage ?? UIImage(systemName: "heart"))!)
+                    viewModel.createBook(bookTitle: title, bookAuthor: author, bookChapters: chapters, bookCoverImg: selectedImage!)
                     dismiss()
                 } label: {
                     Text("OK")

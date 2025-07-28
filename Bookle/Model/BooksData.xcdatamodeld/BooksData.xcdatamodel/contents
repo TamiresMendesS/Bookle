@@ -18,4 +18,8 @@
         <attribute name="goalDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="goalNote" optional="YES" attributeType="String"/>
     </entity>
+    <entity name="Participants" representedClassName="Participants" syncable="YES" codeGenerationType="class">
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="sugestion" optional="YES" attributeType="String"/>
+    </entity>
 </model>

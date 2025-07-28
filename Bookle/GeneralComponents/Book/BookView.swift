@@ -31,7 +31,7 @@ struct BookView: View {
                     Image(systemName: "star.fill")
                     Image(systemName: "star.fill")
                 }
-                Text("Capítulos: \(convertString)")
+                Text("Capítulos:  \(convertString)")
                     .font(.title2)
                     .bold()
                     .padding(.top, 8)

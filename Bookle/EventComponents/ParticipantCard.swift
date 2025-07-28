@@ -8,14 +8,18 @@
 import SwiftUI
 
 struct ParticipantCard: View {
+    @State var participantName: String = ""
+    @State var participantSugestion: String = ""
+    
     var body: some View{
         ZStack{
             RoundedRectangle(cornerRadius: 4)
                 .frame(width: 364, height: 48)
                 .foregroundStyle(Color("TextColor"))
             HStack{
-                Text("Tamires") //nome do participante
-                Text("A Casa de Hades") //sugestão
+                Text(participantName) //nome do participante
+                Text("-")
+                Text(participantSugestion) //sugestão
             }
             .foregroundStyle(Color("InvertedTextColor"))
             .bold()
@@ -24,5 +28,5 @@ struct ParticipantCard: View {
 }
 
 #Preview {
-    ParticipantCard()
+    ParticipantCard(participantName: "", participantSugestion: "")
 }

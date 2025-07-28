@@ -7,8 +7,12 @@
 import SwiftUI
 
 struct CreateParticipant: View {
+    @ObservedObject var viewModel = ContentViewModel()
+    @Environment(\.dismiss) var dismiss
+    
     @State var participantName: String = ""
     @State var sugestion: String = ""
+    
     var body: some View{
         NavigationStack{
             ZStack{
@@ -29,22 +33,24 @@ struct CreateParticipant: View {
                         .previewLayout(.sizeThatFits)
                         .foregroundStyle(Color("TextColor"))
                         .padding(.bottom, 16)
-                        
+                    Button{
+                        viewModel.createParticipant(name: participantName, sugestion: sugestion)
+                        dismiss()
+                    } label: {
+                        ZStack{
+                            RoundedRectangle(cornerRadius: 4)
+                                .frame(width: 364, height: 48)
+                                .foregroundStyle(Color("TextColor"))
+                            Text("Adicionar")
+                                .foregroundStyle(Color("InvertedTextColor"))
+                        }
+                    }
                 }
                 .padding()
                 .padding(.bottom, 320)
             }
             .foregroundStyle(Color("TextColor"))
             .bold()
-        }
-        .toolbar{
-            ToolbarItem(placement: .topBarTrailing) {
-                Button{
-                } label: {
-                    Text("OK")
-                        .foregroundStyle(Color("AccentColor"))
-                }
-            }
         }
     }
 }

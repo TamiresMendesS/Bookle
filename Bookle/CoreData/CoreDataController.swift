@@ -46,7 +46,7 @@ class CoreDataController: ObservableObject{
         book.bookAuthor = bookAuthor
         book.bookChapters = Int16(bookChapters)
         book.bookCoverImg = bookCoverImg.jpegData(compressionQuality: 1.0)
-        //UIImage(data: book.bookCoverImg ?? UIImage(data: nil))
+       
         saveContext()
         return book
     }
@@ -132,4 +132,33 @@ class CoreDataController: ObservableObject{
         saveContext()
     }
     
+    //MARK: - PARTICIPANTS RELATED
+    
+    func createParticipant(name: String, sugestion: String) -> Participants {
+        let participant = Participants(context: viewContext)
+        
+        participant.name = name
+        participant.sugestion = sugestion
+        
+        saveContext()
+        return participant
+    }
+    
+    func fetchAllParticipants() -> [Participants] {
+        let fetchRequest: NSFetchRequest<Participants> = Participants.fetchRequest()
+        
+        do{
+            let result = try viewContext.fetch(fetchRequest)
+            saveContext()
+            return result
+        } catch {
+            print("Error fetching Participants: \(error.localizedDescription)")
+            return[]
+        }
+    }
+    
+    func deleteParticipant(_ participant: Participants){
+        viewContext.delete(participant)
+        saveContext()
+    }
 }

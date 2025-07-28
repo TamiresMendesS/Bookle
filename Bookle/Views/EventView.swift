@@ -9,39 +9,23 @@ import SwiftUI
 
 struct EventView: View {
     @StateObject var viewModel = ContentViewModel()
-    
-//    let columns = [
-//        GridItem(.fixed(4)),
-//        GridItem(.fixed(4)),
-//    ]
+    @State var isClicked = false
     
     var body: some View{
         NavigationStack{
             ZStack{
                 Color("BackgroundColor")
                     .ignoresSafeArea()
+                
+                //MARK: - ÁREA DE ADD EVENTOS
                 VStack(alignment: .leading){
                     HStack{
                         Image(systemName: "bell.fill")
                         Text("Eventos marcados")
                     }
-                    
-//                    ScrollView{
-//                        LazyVGrid(columns: columns){
-//                                ForEach(viewModel.events) { event in
-//                                    EventCard()
-//                            }
-//                        }
-//                    }
-//                    .onAppear{
-//                        viewModel.getEvents()
-//                    }
-                    //dividir o EventCard em dois
-                    
-                    
                     VStack{
-                        ScrollView{
-                            ForEach(viewModel.events.suffix(5).reversed()){event in
+                        ScrollView(showsIndicators: false){
+                            ForEach(viewModel.events.suffix(10).reversed()){event in
                                 EventCard(title: event.eventTitle ?? "", date: event.eventDate ?? Date.now)
                             }
                         }
@@ -50,16 +34,48 @@ struct EventView: View {
                         viewModel.getEvents()
                     }
                     
-//                    HStack{
-//                        Image(systemName: "person.3.fill")
-//                        Text("Gerenciar grupo de leitura")
-//                    }
-//                    ParticipantCard()
+                    //MARK: - ÁREA DE ADD PARTICIPANTES
                     HStack{
-                        Image(systemName: "shippingbox.fill")
-                        Text("Sortear sugestões de leitura")
-                            .underline()
+                        Image(systemName: "person.3.fill")
+                        Text("Gerenciar grupo de leitura")
                     }
+                    VStack{
+                        ScrollView(showsIndicators: false){
+                            ForEach(viewModel.participants.suffix(10).reversed()){participant in
+                                ParticipantCard(participantName: participant.name ?? "", participantSugestion: participant.sugestion ?? "")
+                            }
+                        }
+                    }
+                    .onAppear{
+                        viewModel.getParticipants()
+                    }
+                    
+                    //MARK: - botão para add participate
+                    Button {
+                        isClicked.toggle()
+                    } label: {
+                        ZStack{
+                            RoundedRectangle(cornerRadius: 4)
+                                .frame(width: 364, height: 35)
+                                .foregroundStyle(Color("TextColor"))
+                            Image(systemName: "plus")
+                                .font(.title2)
+                                .bold()
+                                .foregroundStyle(Color("InvertedTextColor"))
+                        }
+                    }
+                    .sheet(isPresented: $isClicked, content: {
+                        CreateParticipant()
+                    })
+                    
+                    //MARK: - ÁREA DE SORTEIO (provavelmente vai ser removido)
+//                    HStack{
+//                        Image(systemName: "shippingbox.fill")
+//                        Text("Sortear sugestões de leitura")
+//                            .underline()
+//                    }
+//                    .padding(.leading, 50)
+//                    .padding(.bottom, 25)
                 }
                 .foregroundStyle(Color("TextColor"))
             }
