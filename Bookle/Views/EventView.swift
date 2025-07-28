@@ -8,8 +8,11 @@
 import SwiftUI
 
 struct EventView: View {
+   // @ObservedObject var event: Events
     @StateObject var viewModel = ContentViewModel()
-    @State var isClicked = false
+    //@State var isClicked = false
+        let eventNotification = Notification()
+    
     
     var body: some View{
         NavigationStack{
@@ -20,13 +23,34 @@ struct EventView: View {
                 //MARK: - ÁREA DE ADD EVENTOS
                 VStack(alignment: .leading){
                     HStack{
-                        Image(systemName: "bell.fill")
+                        Image(systemName: "party.popper.fill")
                         Text("Eventos marcados")
                     }
                     VStack{
                         ScrollView(showsIndicators: false){
                             ForEach(viewModel.events.suffix(10).reversed()){event in
-                                EventCard(title: event.eventTitle ?? "", date: event.eventDate ?? Date.now)
+                                HStack{
+                                    EventCard(title: event.eventTitle ?? "", date: event.eventDate ?? Date.now)
+                                    Button{
+                                        eventNotification
+                                    } label: {
+                                        Image(systemName: event.eventNotification ? "bell.fill" : "bell")
+                                            .resizable()
+                                            .frame(width: 36, height: 36)
+                                            .foregroundStyle(Color("TextColor"))
+                                            .padding()
+                                            .onTapGesture{
+                                                viewModel.toggleDone(event)
+                                            }
+                                    }
+                                }
+                                .swipeActions{
+                                    Button(role: .destructive){
+                                        viewModel.deleteEvent(event)
+                                    } label: {
+                                        Image(systemName: "trash")
+                                    }
+                                }
                             }
                         }
                     }
@@ -69,13 +93,13 @@ struct EventView: View {
                     })
                     
                     //MARK: - ÁREA DE SORTEIO (provavelmente vai ser removido)
-//                    HStack{
-//                        Image(systemName: "shippingbox.fill")
-//                        Text("Sortear sugestões de leitura")
-//                            .underline()
-//                    }
-//                    .padding(.leading, 50)
-//                    .padding(.bottom, 25)
+                    //                    HStack{
+                    //                        Image(systemName: "shippingbox.fill")
+                    //                        Text("Sortear sugestões de leitura")
+                    //                            .underline()
+                    //                    }
+                    //                    .padding(.leading, 50)
+                    //                    .padding(.bottom, 25)
                 }
                 .foregroundStyle(Color("TextColor"))
             }

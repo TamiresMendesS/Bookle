@@ -14,11 +14,11 @@ struct ParticipantCard: View {
     var body: some View{
         ZStack{
             RoundedRectangle(cornerRadius: 4)
-                .frame(width: 364, height: 48)
+                .frame(width: 363, height: 34)
                 .foregroundStyle(Color("TextColor"))
             HStack{
                 Text(participantName) //nome do participante
-                Text("-")
+                Text(" | ")
                 Text(participantSugestion) //sugestão
             }
             .foregroundStyle(Color("InvertedTextColor"))

@@ -71,13 +71,14 @@ class CoreDataController: ObservableObject{
     
     //MARK: - EVENTS RELATED
     
-    func createEvent(eventTitle: String, eventDesc: String, eventDate: Date) -> Events{
+    func createEvent(eventTitle: String, eventDesc: String, eventDate: Date, eventNotification: Bool) -> Events{
         let event = Events(context: viewContext)
         
         event.id = UUID()
         event.eventTitle = eventTitle
         event.eventDesc = eventDesc
         event.eventDate = eventDate
+        event.eventNotification = eventNotification
 
         saveContext()
         return event

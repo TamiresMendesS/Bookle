@@ -8,6 +8,8 @@ import SwiftUI
 import UserNotifications
 
 struct EventCard: View {
+    @State var viewModel = ContentViewModel()
+    @State var isClicked: Bool = false
     @State var title: String = ""
     @State var date = Date()
     
@@ -33,31 +35,25 @@ struct EventCard: View {
                 .padding(.leading, 120)
             }
             .foregroundStyle(Color("InvertedTextColor"))
-            Button {
-                UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { sucess, error in
-                    if sucess{
-                        print("All set!")
-                        let content = UNMutableNotificationContent()
-                        content.title = "Hora do Evento!"
-                        content.subtitle = "Está na hora do seu evento começar!"
-                        content.sound = UNNotificationSound.defaultRingtone
-                        
-                        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)
-                        
-                        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
-                        
-                        UNUserNotificationCenter.current().add(request)
-                    } else if let error {
-                        print(error.localizedDescription)
-                    }
-                }
-            } label: {
-                Image(systemName: "bell")
-                    .resizable()
-                    .frame(width: 36, height: 36)
-                    .foregroundStyle(Color("TextColor"))
-                    .padding()
-            }
+            
+            //                UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { sucess, error in
+            //                    if sucess{
+            //                        print("Notification ON")
+            //                        let content = UNMutableNotificationContent()
+            //                        content.title = "Evento próximo!"
+            //                        content.subtitle = "Está na hora do seu evento começar."
+            //                        content.sound = .default
+            //                        content.badge = 1
+            //
+            //                        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)
+            //
+            //                        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
+            //
+            //                        UNUserNotificationCenter.current().add(request)
+            //                    } else if let error {
+            //                        print(error.localizedDescription)
+            //                    }
+            //                }
         }
     }
 }

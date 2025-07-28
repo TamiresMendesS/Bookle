@@ -10,6 +10,7 @@
     <entity name="Events" representedClassName="Events" syncable="YES" codeGenerationType="class">
         <attribute name="eventDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="eventDesc" optional="YES" attributeType="String"/>
+        <attribute name="eventNotification" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
         <attribute name="eventTitle" optional="YES" attributeType="String"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
     </entity>

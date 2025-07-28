@@ -36,12 +36,18 @@ class ContentViewModel: ObservableObject{
     }
     
     func createEvent(eventTitle: String, eventDesc: String, eventDate: Date){
-        let result = CoreDataController.shared.createEvent(eventTitle: eventTitle, eventDesc: eventDesc, eventDate: eventDate)
+        let result = CoreDataController.shared.createEvent(eventTitle: eventTitle, eventDesc: eventDesc, eventDate: eventDate, eventNotification: false)
         self.events.append(result)
     }
     
     func deleteEvent(_ event: Events){
         CoreDataController.shared.deleteEvent(event)
+    }
+    
+    func toggleDone(_ event: Events){
+        event.eventNotification.toggle()
+        CoreDataController.shared.saveContext()
+        self.objectWillChange.send()
     }
     
     //MARK: - GOALS RELATED
