@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct EventView: View {
-   // @ObservedObject var event: Events
+    // @ObservedObject var event: Events
     @StateObject var viewModel = ContentViewModel()
     @State var isClicked = false
     
@@ -26,10 +26,12 @@ struct EventView: View {
                         Image(systemName: "party.popper.fill")
                         Text("Eventos marcados")
                     }
-                    VStack{
-                        ScrollView(showsIndicators: false){
+                    .padding()
+                    List{
+                        Section{
                             ForEach(viewModel.events.suffix(10).reversed()){event in
                                 let eventNotification = Notification(event: event)
+                                
                                 HStack{
                                     EventCard(title: event.eventTitle ?? "", date: event.eventDate ?? Date.now)
                                     Button{
@@ -48,13 +50,19 @@ struct EventView: View {
                                 .swipeActions{
                                     Button(role: .destructive){
                                         viewModel.deleteEvent(event)
+                                        viewModel.getEvents()
                                     } label: {
                                         Image(systemName: "trash")
                                     }
                                 }
                             }
                         }
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color("BackgroundColor"))
+                        .listRowInsets(EdgeInsets())
+                        
                     }
+                    .scrollContentBackground(.hidden)
                     .onAppear{
                         viewModel.getEvents()
                     }
@@ -64,6 +72,7 @@ struct EventView: View {
                         Image(systemName: "person.3.fill")
                         Text("Gerenciar grupo de leitura")
                     }
+                    .padding()
                     VStack{
                         ScrollView(showsIndicators: false){
                             ForEach(viewModel.participants.suffix(10).reversed()){participant in
@@ -71,6 +80,7 @@ struct EventView: View {
                             }
                         }
                     }
+                    .padding()
                     .onAppear{
                         viewModel.getParticipants()
                     }
@@ -89,6 +99,7 @@ struct EventView: View {
                                 .foregroundStyle(Color("InvertedTextColor"))
                         }
                     }
+                    .padding()
                     .sheet(isPresented: $isClicked, content: {
                         CreateParticipant()
                     })

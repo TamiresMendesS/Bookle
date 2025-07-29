@@ -42,6 +42,14 @@ struct ShelfView: View {
                                         .padding(.horizontal)
                                         .padding(.pi)
                                 }
+                                .contextMenu{
+                                    Button(role: .destructive){
+                                        viewModel.deleteBook(book)
+                                        viewModel.getBook()
+                                    } label: {
+                                        Label("Deletar livro", systemImage: "trash")
+                                    }
+                                }
                             }
                         }
                     }
