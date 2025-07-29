@@ -18,19 +18,21 @@ struct BookView: View {
             Color("BackgroundColor")
                 .ignoresSafeArea()
             VStack{
-                Rectangle()
+                let imgCover = UIImage(data: book.bookCoverImg!)
+                Image(uiImage: imgCover!)
+                    .resizable()
                     .frame(width: 125, height: 192)
                 Text(book.bookTitle ?? "Sem título")
                     .font(.title2)
                     .bold()
                 Text(book.bookAuthor ?? "Sem autor")
-                HStack{
-                    Image(systemName: "star.fill")
-                    Image(systemName: "star.fill")
-                    Image(systemName: "star.fill")
-                    Image(systemName: "star.fill")
-                    Image(systemName: "star.fill")
-                }
+//                HStack{
+//                    Image(systemName: "star.fill")
+//                    Image(systemName: "star.fill")
+//                    Image(systemName: "star.fill")
+//                    Image(systemName: "star.fill")
+//                    Image(systemName: "star.fill")
+//                }
                 Text("Capítulos:  \(convertString)")
                     .font(.title2)
                     .bold()

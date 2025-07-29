@@ -15,7 +15,7 @@ struct HomeView: View {
                 Color("BackgroundColor")
                     .ignoresSafeArea()
                 GoalCard()
-                    .padding(.bottom, 568)
+                    .padding(.bottom, 575)
                 VStack(alignment: .leading){
                     
                     //MARK: - LIVROS EM ANDAMENTO
@@ -66,7 +66,7 @@ struct HomeView: View {
                         }
                     }
                 }
-                .padding(.top, 240)
+                .padding(.top, 220)
                 .padding(.leading, 20)
             }
             .foregroundStyle(Color("TextColor"))

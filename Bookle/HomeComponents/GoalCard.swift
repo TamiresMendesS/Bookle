@@ -10,6 +10,8 @@ import SwiftUI
 struct GoalCard: View {
     
     var body: some View{
+        var fases = GoalProgress()
+        
             VStack{
                 ZStack{
                     Rectangle()
@@ -22,11 +24,11 @@ struct GoalCard: View {
                     Text("Você não possui nenhuma meta ainda...")
                         .foregroundStyle(Color("GreenLowOpacity"))
                         .padding(.bottom, 64)
-                    Image("fase1")
+                    Image(fases.flowerProgression())
                         .resizable()
                         .frame(width: 326, height: 326)
                         .padding(.top, 240)
-                        .padding(.trailing, 40)
+                        .padding(.trailing, 25)
                 }
             }
     }

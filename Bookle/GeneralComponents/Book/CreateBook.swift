@@ -18,7 +18,7 @@ struct CreateBook: View {
     @State var author: String = ""
     @State var chapters: Int = 0
     
-    let imagePermission = PhotosPermission()
+   // let imagePermission = PhotosPermission()
     
     var body: some View{
         NavigationStack{
@@ -29,6 +29,10 @@ struct CreateBook: View {
                     VStack{
                         if selectedImage != nil{
                             Image(uiImage: (selectedImage)!)
+                                .resizable()
+                                .frame(width: 125, height: 192)
+                        } else {
+                            Image("defaultCover")
                                 .resizable()
                                 .frame(width: 125, height: 192)
                         }
@@ -77,7 +81,7 @@ struct CreateBook: View {
         .toolbar{
             ToolbarItem(placement: .topBarTrailing) {
                 Button{
-                    viewModel.createBook(bookTitle: title, bookAuthor: author, bookChapters: chapters, bookCoverImg: selectedImage!)
+                    viewModel.createBook(bookTitle: title, bookAuthor: author, bookChapters: chapters, bookCoverImg: (selectedImage ?? UIImage(named: "defaultCover"))!)
                     dismiss()
                 } label: {
                     Text("OK")
