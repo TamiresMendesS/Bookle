@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CustomTextField: View {
     @State var texto: String = ""
+    
     var body: some View{
         TextField("", text: $texto)
             .textFieldStyle(CustomizedField())

@@ -10,8 +10,8 @@ import SwiftUI
 struct EventView: View {
    // @ObservedObject var event: Events
     @StateObject var viewModel = ContentViewModel()
-    //@State var isClicked = false
-        let eventNotification = Notification()
+    @State var isClicked = false
+    
     
     
     var body: some View{
@@ -29,10 +29,11 @@ struct EventView: View {
                     VStack{
                         ScrollView(showsIndicators: false){
                             ForEach(viewModel.events.suffix(10).reversed()){event in
+                                let eventNotification = Notification(event: event)
                                 HStack{
                                     EventCard(title: event.eventTitle ?? "", date: event.eventDate ?? Date.now)
                                     Button{
-                                        eventNotification
+                                        eventNotification.userNotification()
                                     } label: {
                                         Image(systemName: event.eventNotification ? "bell.fill" : "bell")
                                             .resizable()
@@ -74,7 +75,7 @@ struct EventView: View {
                         viewModel.getParticipants()
                     }
                     
-                    //MARK: - botão para add participate
+                    //MARK: - botão para add participante
                     Button {
                         isClicked.toggle()
                     } label: {

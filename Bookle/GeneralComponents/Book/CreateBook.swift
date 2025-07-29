@@ -18,20 +18,20 @@ struct CreateBook: View {
     @State var author: String = ""
     @State var chapters: Int = 0
     
+    let imagePermission = PhotosPermission()
+    
     var body: some View{
         NavigationStack{
             ZStack{
                 Color("BackgroundColor")
                     .ignoresSafeArea()
                 VStack(alignment: .leading){
-                    //BookCover()
                     VStack{
                         if selectedImage != nil{
                             Image(uiImage: (selectedImage)!)
                                 .resizable()
                                 .frame(width: 125, height: 192)
                         }
-                        
                         
                         PhotosPicker(selection: $pickerImage, matching: .images){
                             Text("Adicionar imagem")
@@ -45,7 +45,6 @@ struct CreateBook: View {
                             }
                         }
                     }
-                    
                         .padding(.leading, 116)
                         .padding(.bottom, 16)
                     

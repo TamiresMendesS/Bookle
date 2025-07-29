@@ -15,7 +15,7 @@ struct ParticipantCard: View {
         ZStack{
             RoundedRectangle(cornerRadius: 4)
                 .frame(width: 363, height: 34)
-                .foregroundStyle(Color("TextColor"))
+                .foregroundStyle(Color("TextColorAlt"))
             HStack{
                 Text(participantName) //nome do participante
                 Text(" | ")

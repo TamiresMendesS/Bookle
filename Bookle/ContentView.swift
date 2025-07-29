@@ -10,23 +10,25 @@ import SwiftUI
 //TODO: AJUSTAR PADDINGS E CHECAR RESPONSIVIDADE
 struct ContentView: View {
     var body: some View {
-        TabView{
-            HomeView()
-                .tabItem{
-                    Label("Home", systemImage: "house")
-                }
-            ShelfView()
-                .tabItem{
-                    Label("Estante", systemImage: "books.vertical")
-                }
-            DataView()
-                .tabItem{
-                    Label("Dados", systemImage: "chart.pie")
-                }
-            EventView()
-                .tabItem{
-                    Label("Eventos", systemImage: "star")
-                }
+        ZStack{
+            TabView{
+                HomeView()
+                    .tabItem{
+                        Label("Home", systemImage: "house")
+                    }
+                ShelfView()
+                    .tabItem{
+                        Label("Estante", systemImage: "books.vertical")
+                    }
+                DataView()
+                    .tabItem{
+                        Label("Dados", systemImage: "chart.pie")
+                    }
+                EventView()
+                    .tabItem{
+                        Label("Eventos", systemImage: "star")
+                    }
+            }
         }
     }
 }

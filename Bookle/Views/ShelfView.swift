@@ -23,26 +23,27 @@ struct ShelfView: View {
                     .ignoresSafeArea()
                 ScrollView{
                     LazyVGrid(columns: columns){
-                            ForEach(viewModel.books, id: \.id) { book in
-                                BookFormat()
-//                                    VStack{
-//                                        ZStack{
-//                                            RoundedRectangle(cornerRadius: 4)
-//                                                .frame(width: 88, height: 120)
-//                                                .foregroundStyle(.gray)
-//                                            let imgCover = UIImage(data: book.bookCoverImg!)
-//                                            Image(uiImage: imgCover!)
-//                                                .resizable()
-//                                                .frame(width: 88, height: 120)
-//                                                .padding(.trailing, 24)
-//                                                .padding(.bottom, 16)
-//                                        }
-//                                        Text(book.bookTitle ?? "Sem Título")
-//                                            .lineLimit(1)
-//                                            .padding(.horizontal)
-//                                            .padding(.pi)
-//                                    }       
+                        ForEach(viewModel.books, id: \.id) { book in
+                            NavigationLink(destination: BookView(book: book)){
+                                VStack{
+                                    ZStack{
+                                        RoundedRectangle(cornerRadius: 4)
+                                            .frame(width: 88, height: 120)
+                                            .foregroundStyle(.gray)
+                                        let imgCover = UIImage(data: book.bookCoverImg!)
+                                        Image(uiImage: imgCover!)
+                                            .resizable()
+                                            .frame(width: 88, height: 120)
+                                            .padding(.trailing, 24)
+                                            .padding(.bottom, 16)
+                                    }
+                                    Text(book.bookTitle ?? "Sem Título")
+                                        .lineLimit(1)
+                                        .padding(.horizontal)
+                                        .padding(.pi)
+                                }
                             }
+                        }
                     }
                     .padding(.leading, 16)
                 }

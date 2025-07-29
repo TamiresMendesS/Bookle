@@ -17,34 +17,62 @@ struct HomeView: View {
                 GoalCard()
                     .padding(.bottom, 568)
                 VStack(alignment: .leading){
+                    
+                    //MARK: - LIVROS EM ANDAMENTO
                     Text("Em Andamento")
                         .font(.title2)
                         .bold()
                     ScrollView(.horizontal, showsIndicators: false){
                         HStack{
-                            ForEach(viewModel.books, id: \.id) { book in
-                                BookFormat()
+                            ForEach(viewModel.books, id: \.id){ book in
+                                NavigationLink(destination: BookView(book: book)){
+                                    ZStack{
+                                        RoundedRectangle(cornerRadius: 4)
+                                            .frame(width: 88, height: 120)
+                                            .foregroundStyle(.gray)
+                                        let imgCover = UIImage(data: book.bookCoverImg!)
+                                        Image(uiImage: imgCover!)
+                                            .resizable()
+                                            .frame(width: 88, height: 120)
+                                            .padding(.trailing, 24)
+                                            .padding(.bottom, 16)
+                                    }
+                                }
                             }
                         }
                     }
+                    
+                    //MARK: - LIVROS RECENTEMENTE ADICIONADOS
                     Text("Recentemente Adicionados")
                         .font(.title2)
                         .bold()
                     ScrollView(.horizontal, showsIndicators: false){
                         HStack{
-                            ForEach(viewModel.books, id: \.id) { book in
-                                BookFormat()
+                            ForEach(viewModel.books, id: \.id){ book in
+                                NavigationLink(destination: BookView(book: book)){
+                                    ZStack{
+                                        RoundedRectangle(cornerRadius: 4)
+                                            .frame(width: 88, height: 120)
+                                            .foregroundStyle(.gray)
+                                        let imgCover = UIImage(data: book.bookCoverImg!)
+                                        Image(uiImage: imgCover!)
+                                            .resizable()
+                                            .frame(width: 88, height: 120)
+                                            .padding(.trailing, 24)
+                                            .padding(.bottom, 16)
+                                    }
+                                }
                             }
                         }
                     }
                 }
-                .foregroundStyle(Color("TextColor"))
+                .padding(.top, 240)
                 .padding(.leading, 20)
-                .padding(.top, 300)
-                .onAppear{
-                    viewModel.getBook()
-                }
             }
+            .foregroundStyle(Color("TextColor"))
+            .padding(.leading, 20)
+            .padding(.top, 100)
+            .onAppear(perform: viewModel.getBook)
             .toolbar{
                 ToolbarItem(placement: .confirmationAction){
                     NavigationLink(destination: GoalsView()){
@@ -61,6 +89,7 @@ struct HomeView: View {
         }
     }
 }
+
 
 #Preview {
     HomeView()
