@@ -76,7 +76,7 @@ struct ShelfView: View {
                 }
             }
         }
-        .searchable(text: $searchableText)
+      //  .searchable(text: $searchableText)
     }
 }
 

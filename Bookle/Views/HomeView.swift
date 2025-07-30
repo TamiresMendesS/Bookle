@@ -73,19 +73,19 @@ struct HomeView: View {
             .padding(.leading, 20)
             .padding(.top, 100)
             .onAppear(perform: viewModel.getBook)
-            .toolbar{
-                ToolbarItem(placement: .confirmationAction){
-                    NavigationLink(destination: GoalsView()){
-                        HStack{
-                            Text("Metas")
-                                .foregroundStyle(Color("BlueDetail"))
-                                .bold()
-                            Image(systemName: "chevron.right")
-                                .foregroundStyle(Color("BlueDetail"))
-                        }
-                    }
-                }
-            }
+//            .toolbar{
+//                ToolbarItem(placement: .confirmationAction){
+//                    NavigationLink(destination: GoalsView()){
+//                        HStack{
+//                            Text("Metas")
+//                                .foregroundStyle(Color("BlueDetail"))
+//                                .bold()
+//                            Image(systemName: "chevron.right")
+//                                .foregroundStyle(Color("BlueDetail"))
+//                        }
+//                    }
+//                }
+//            }
         }
     }
 }

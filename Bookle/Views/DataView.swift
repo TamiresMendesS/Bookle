@@ -16,7 +16,7 @@ struct DataView: View {
                 VStack{
                     Text("Você já leu...")
                         .padding(.trailing, 200)
-                    Text("0")
+                    Text("5")
                         .font(.system(size: 128))
                     Text("livros!")
                         .padding(.leading, 200)

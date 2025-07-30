@@ -78,6 +78,22 @@ struct CreateBook: View {
             .foregroundStyle(Color("TextColorAlt"))
             .bold()
         }
+        .onAppear{
+            PHPhotoLibrary.requestAuthorization(for: .readWrite) { status in
+                switch status{
+                case .authorized:
+                    print("Acesso de fotos autorizado.")
+                case .denied, .restricted:
+                    print("Acesso de fotos negado ou restrito.")
+                case .notDetermined:
+                    print("Acesso de fotos não determinado.")
+                case .limited:
+                    print("Acesso de fotos limitado.")
+                @unknown default:
+                    print("Acesso de fotos desconhecido.")
+                }
+            }
+        }
         .toolbar{
             ToolbarItem(placement: .topBarTrailing) {
                 Button{

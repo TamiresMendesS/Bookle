@@ -11,6 +11,8 @@ struct BookView: View {
     @ObservedObject var book: Books
     @ObservedObject var viewModel = ContentViewModel()
     
+    @State var progressionBar: Int = 0
+    
     var body: some View{
         let convertString = String(book.bookChapters)
         
@@ -38,6 +40,16 @@ struct BookView: View {
                     .bold()
                     .padding(.top, 8)
                     .padding(.trailing, 32)
+                
+                Text("Adicionar Análise")
+                
+                //Text("Progresso dos Capítulos: ")
+                //fazer aqui uma barra de progresso provavelmente
+//                ProgressView(value: book.bookChapters)
+//                Button("More") { progressionBar+=0.05 }
+                
+                //Adicionar também a área de escrever sobre os capítulos
+                
             }
         }
         .foregroundStyle(Color("TextColor"))
