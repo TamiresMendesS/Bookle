@@ -13,7 +13,7 @@ struct GoalsView: View {
             ZStack{
                 Color("BackgroundColor")
                     .ignoresSafeArea()
-                GoalCard()
+//                GoalCard()
                     .padding(.bottom, 568)
                 VStack(alignment: .leading){
                     Text("Crie metas para se motivar!")

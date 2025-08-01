@@ -9,10 +9,8 @@ import UserNotifications
 
 struct Notification {
     @ObservedObject var event: Events
-    //@StateObject var viewModel = ContentViewModel()
     
     func userNotification(){
-       // ForEach(viewModel.events, id: \.id){ event in
             let content = UNMutableNotificationContent()
             content.title = "Hora do Evento!"
             content.subtitle = "Está na hora do seu evento começar."
@@ -25,32 +23,5 @@ struct Notification {
             let request = UNNotificationRequest(identifier: event.id?.uuidString ?? UUID().uuidString, content: content, trigger: trigger)
             
             UNUserNotificationCenter.current().add(request)
-       // }
     }
-    //        var dateComponents = DateComponents()
-    //        dateComponents.calendar = Calendar.current
-    
-    
 }
-
-
-
-//VStack{
-//    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { sucess, error in
-//        if sucess{
-//            print("Notification ON")
-//            let content = UNMutableNotificationContent()
-//            content.title = "Hora do Evento!"
-//            content.subtitle = "Está na hora do seu evento começar!"
-//            content.sound = UNNotificationSound.defaultRingtone
-//
-//            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)
-//
-//            let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
-//
-//            UNUserNotificationCenter.current().add(request)
-//        } else if let error {
-//            print(error.localizedDescription)
-//        }
-//    }
-//}

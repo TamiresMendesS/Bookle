@@ -12,7 +12,7 @@ struct CustomTextField: View {
     
     var body: some View{
         TextField("", text: $texto)
-            .textFieldStyle(CustomizedField())
+            .textFieldStyle(OtherField())
             .previewLayout(.sizeThatFits)
             .foregroundStyle(Color("TextColor"))
     }
@@ -27,6 +27,19 @@ struct CustomTextField: View {
                         }
                     }
             }
+    
+    struct OtherField: TextFieldStyle{
+        func _body(configuration: TextField <Self._Label>) -> some View{
+            configuration
+                .padding()
+                        .overlay(alignment: .leading){
+                            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                .stroke(Color("TextColorAlt"), lineWidth: 2)
+                                .frame(width: 360, height: 250)
+                        }
+                    }
+            }
+    
 }
 
 #Preview {

@@ -11,8 +11,7 @@ struct EventView: View {
     // @ObservedObject var event: Events
     @StateObject var viewModel = ContentViewModel()
     @State var isClicked = false
-    
-    
+
     
     var body: some View{
         NavigationStack{
@@ -35,6 +34,7 @@ struct EventView: View {
                                 HStack{
                                     EventCard(title: event.eventTitle ?? "", date: event.eventDate ?? Date.now)
                                     Button{
+                                        requirePermission()
                                         eventNotification.userNotification()
                                     } label: {
                                         Image(systemName: event.eventNotification ? "bell.fill" : "bell")
@@ -77,6 +77,14 @@ struct EventView: View {
                         ScrollView(showsIndicators: false){
                             ForEach(viewModel.participants.suffix(10).reversed()){participant in
                                 ParticipantCard(participantName: participant.name ?? "", participantSugestion: participant.sugestion ?? "")
+                                    .contextMenu{
+                                        Button(role: .destructive){
+                                            viewModel.deleteParticipant(participant)
+                                            viewModel.getParticipants()
+                                        } label: {
+                                            Label("Deletar participante", systemImage: "trash")
+                                        }
+                                    }
                             }
                         }
                     }
@@ -104,14 +112,6 @@ struct EventView: View {
                         CreateParticipant()
                     })
                     
-                    //MARK: - ÁREA DE SORTEIO (provavelmente vai ser removido)
-                    //                    HStack{
-                    //                        Image(systemName: "shippingbox.fill")
-                    //                        Text("Sortear sugestões de leitura")
-                    //                            .underline()
-                    //                    }
-                    //                    .padding(.leading, 50)
-                    //                    .padding(.bottom, 25)
                 }
                 .foregroundStyle(Color("TextColor"))
             }
@@ -130,6 +130,14 @@ struct EventView: View {
                             .foregroundStyle(Color("TextColor"))
                     }
                 }
+            }
+        }
+    }
+    
+    func requirePermission(){
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { status, error in
+            if !status, let error = error{
+                fatalError("Não é possível notificar (\(error.localizedDescription)")
             }
         }
     }

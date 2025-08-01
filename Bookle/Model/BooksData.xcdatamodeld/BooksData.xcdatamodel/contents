@@ -23,4 +23,8 @@
         <attribute name="name" optional="YES" attributeType="String"/>
         <attribute name="sugestion" optional="YES" attributeType="String"/>
     </entity>
+    <entity name="Review" representedClassName="Review" syncable="YES" codeGenerationType="class">
+        <attribute name="reviewTitle" optional="YES" attributeType="String"/>
+        <attribute name="reviewWritten" optional="YES" attributeType="String"/>
+    </entity>
 </model>

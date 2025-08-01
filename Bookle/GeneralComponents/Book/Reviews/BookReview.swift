@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct BookReview: View {
+    @ObservedObject var viewModel = ContentViewModel()
+    @Environment(\.dismiss) var dismiss
+    
     @State var titleReview: String = ""
     @State var writtenReview: String = ""
     
@@ -17,19 +20,21 @@ struct BookReview: View {
                 .ignoresSafeArea()
             VStack(alignment: .leading){
                 
-                Text("Participante:")
+                Text("Título da Review:")
                 TextField("", text: $titleReview)
                     .textFieldStyle(CustomTextField.CustomizedField())
                     .previewLayout(.sizeThatFits)
                     .foregroundStyle(Color("TextColor"))
-                    .padding(.bottom, 16)
+                    .padding(.bottom, 5)
                 
-                Text("Sugestão de leitura:")
-                TextField("", text: $writtenReview)
-                    .textFieldStyle(CustomTextField.CustomizedField())
+                Text("Análise:")
+                    .padding(.bottom, 56)
+                TextField("", text: $writtenReview, axis: .vertical)
+                    .textFieldStyle(CustomTextField.OtherField())
                     .previewLayout(.sizeThatFits)
                     .foregroundStyle(Color("TextColor"))
-                    .padding(.bottom, 16)
+                    .padding(.bottom, 380)
+                    .lineLimit(5...30)
                 }
             .padding()
             }
@@ -37,10 +42,13 @@ struct BookReview: View {
             .bold()
             .toolbar{
                 ToolbarItem{
-                    Image(systemName: "plus")
-                        .font(.title2)
-                        .bold()
-                        .foregroundStyle(Color("TextColor"))
+                    Button{
+                        viewModel.createReview(reviewTitle: titleReview, reviewWritten: writtenReview)
+                        dismiss()
+                    } label: {
+                        Text("OK")
+                            .foregroundStyle(Color("TextColor"))
+                    }
                 }
             }
         }

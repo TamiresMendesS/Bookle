@@ -9,8 +9,10 @@ import SwiftUI
 
 struct BookView: View {
     @ObservedObject var book: Books
+   // @ObservedObject var review: Review
     @ObservedObject var viewModel = ContentViewModel()
     
+    //var review: Review
     @State var progressionBar: Int = 0
     
     var body: some View{
@@ -28,6 +30,7 @@ struct BookView: View {
                     .font(.title2)
                     .bold()
                 Text(book.bookAuthor ?? "Sem autor")
+                    .foregroundStyle(.white)
 //                HStack{
 //                    Image(systemName: "star.fill")
 //                    Image(systemName: "star.fill")
@@ -36,21 +39,57 @@ struct BookView: View {
 //                    Image(systemName: "star.fill")
 //                }
                 Text("Capítulos:  \(convertString)")
-                    .font(.title2)
+                    .font(.title3)
                     .bold()
-                    .padding(.top, 8)
-                    .padding(.trailing, 32)
+                    .padding(.top, 16)
+                    .padding(.trailing, 230)
                 
-                Text("Adicionar Análise")
+                Divider()
+                    .frame(width: 320)
+                    .overlay(Color("TextColor"))
                 
-                //Text("Progresso dos Capítulos: ")
+//                HStack{
+//                    Text("Adicionar Análise")
+//                        .font(.title3)
+//                        .bold()
+//                        .padding(.top, 8)
+//                        .padding(.trailing, 170)
+//                    NavigationLink(destination: BookReview()){
+//                        Image(systemName: "plus")
+//                            .font(.title2)
+//                            .bold()
+//                            .foregroundStyle(Color("TextColor"))
+//                    }
+//                }
+//                
+//                List{
+//                    Section{
+//                        ForEach(viewModel.reviews.suffix(10).reversed()){ review in
+//                            ReviewCard(reviewTitle: review.reviewTitle ?? "")
+//                                .swipeActions{
+//                                    Button(role: .destructive){
+//                                        viewModel.deleteReview(review)
+//                                        viewModel.getReviews()
+//                                    } label: {
+//                                        Image(systemName: "trash")
+//                                    }
+//                                }
+//                        }
+//                    }
+//                    .listRowSeparator(.hidden)
+//                    .listRowBackground(Color("BackgroundColor"))
+//                }
+//                .scrollContentBackground(.hidden)
+                
+                
+//                Text("Progresso dos Capítulos: ")
                 //fazer aqui uma barra de progresso provavelmente
 //                ProgressView(value: book.bookChapters)
 //                Button("More") { progressionBar+=0.05 }
                 
-                //Adicionar também a área de escrever sobre os capítulos
-                
             }
+            .padding(.bottom, 20)
+            .onAppear(perform: viewModel.getReviews)
         }
         .foregroundStyle(Color("TextColor"))
         .onAppear(){

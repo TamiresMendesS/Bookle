@@ -9,9 +9,10 @@ import SwiftUI
 
 struct GoalCard: View {
     
+    @ObservedObject var viewModel = ContentViewModel()
+    @Binding var fases: String
+
     var body: some View{
-        var fases = GoalProgress()
-        
             VStack{
                 ZStack{
                     Rectangle()
@@ -24,16 +25,20 @@ struct GoalCard: View {
                     Text("Você possui uma meta! Você consegue!")
                         .foregroundStyle(Color("GreenLowOpacity"))
                         .padding(.bottom, 64)
-                    Image(fases.flowerProgression())
+                    Image(fases)
                         .resizable()
                         .frame(width: 326, height: 326)
                         .padding(.top, 240)
                         .padding(.trailing, 25)
                 }
             }
+            .onAppear{
+                fases = GoalProgress.flowerProgression(viewModel: viewModel)
+            }
     }
 }
 
 #Preview {
-    GoalCard()
+    @Previewable @State var fases = ""
+    GoalCard(fases: $fases)
 }

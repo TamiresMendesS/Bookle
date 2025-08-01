@@ -9,10 +9,13 @@ import SwiftUI
 
 //TODO: AJUSTAR PADDINGS E CHECAR RESPONSIVIDADE
 struct ContentView: View {
+    @ObservedObject var viewModel = ContentViewModel()
+    @State var fases = ""
+    
     var body: some View {
         ZStack{
             TabView{
-                HomeView()
+                HomeView(fases: $fases)
                     .tabItem{
                         Label("Home", systemImage: "house")
                     }
@@ -20,15 +23,27 @@ struct ContentView: View {
                     .tabItem{
                         Label("Estante", systemImage: "books.vertical")
                     }
-                DataView()
-                    .tabItem{
-                        Label("Dados", systemImage: "chart.pie")
+                    .onDisappear{
+                        fases = GoalProgress.flowerProgression(viewModel: viewModel)
                     }
+//                DataView()
+//                    .tabItem{
+//                        Label("Dados", systemImage: "chart.pie")
+//                    }
+//                    .onDisappear{
+//                        fases = GoalProgress.flowerProgression(viewModel: viewModel)
+//                    }
                 EventView()
                     .tabItem{
                         Label("Eventos", systemImage: "star")
                     }
+                    .onDisappear{
+                        fases = GoalProgress.flowerProgression(viewModel: viewModel)
+                    }
             }
+        }
+        .onAppear{
+            fases = GoalProgress.flowerProgression(viewModel: viewModel)
         }
     }
 }

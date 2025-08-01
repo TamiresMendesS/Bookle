@@ -8,13 +8,14 @@ import SwiftUI
 
 struct HomeView: View {
     @StateObject var viewModel = ContentViewModel()
-    
+    @Binding var fases: String
+
     var body: some View{
         NavigationStack{
             ZStack{
                 Color("BackgroundColor")
                     .ignoresSafeArea()
-                GoalCard()
+                GoalCard(fases: $fases)
                     .padding(.bottom, 575)
                 VStack(alignment: .leading){
                     
@@ -22,20 +23,26 @@ struct HomeView: View {
                     Text("Em Andamento")
                         .font(.title2)
                         .bold()
-                    ScrollView(.horizontal, showsIndicators: false){
-                        HStack{
-                            ForEach(viewModel.books, id: \.id){ book in
-                                NavigationLink(destination: BookView(book: book)){
-                                    ZStack{
-                                        RoundedRectangle(cornerRadius: 4)
-                                            .frame(width: 88, height: 120)
-                                            .foregroundStyle(.gray)
-                                        let imgCover = UIImage(data: book.bookCoverImg!)
-                                        Image(uiImage: imgCover!)
-                                            .resizable()
-                                            .frame(width: 88, height: 120)
-                                            .padding(.trailing, 24)
-                                            .padding(.bottom, 16)
+                    if viewModel.books.count == 0{
+                        Text("Nenhum livro foi adicionado.")
+                            .padding(.top,40)
+                            .padding(.bottom, 40)
+                    } else {
+                        ScrollView(.horizontal, showsIndicators: false){
+                            HStack{
+                                ForEach(viewModel.books, id: \.id){ book in
+                                    NavigationLink(destination: BookView(book: book)){
+                                        ZStack{
+                                            RoundedRectangle(cornerRadius: 4)
+                                                .frame(width: 88, height: 120)
+                                                .foregroundStyle(.gray)
+                                            let imgCover = UIImage(data: book.bookCoverImg!)
+                                            Image(uiImage: imgCover!)
+                                                .resizable()
+                                                .frame(width: 88, height: 120)
+                                                .padding(.trailing, 24)
+                                                .padding(.bottom, 16)
+                                        }
                                     }
                                 }
                             }
@@ -46,20 +53,26 @@ struct HomeView: View {
                     Text("Recentemente Adicionados")
                         .font(.title2)
                         .bold()
-                    ScrollView(.horizontal, showsIndicators: false){
-                        HStack{
-                            ForEach(viewModel.books, id: \.id){ book in
-                                NavigationLink(destination: BookView(book: book)){
-                                    ZStack{
-                                        RoundedRectangle(cornerRadius: 4)
-                                            .frame(width: 88, height: 120)
-                                            .foregroundStyle(.gray)
-                                        let imgCover = UIImage(data: book.bookCoverImg!)
-                                        Image(uiImage: imgCover!)
-                                            .resizable()
-                                            .frame(width: 88, height: 120)
-                                            .padding(.trailing, 24)
-                                            .padding(.bottom, 16)
+                    if viewModel.books.count == 0{
+                        Text("Nenhum livro foi adicionado.")
+                            .padding(.top,40)
+                            .padding(.bottom, 40)
+                    } else {
+                        ScrollView(.horizontal, showsIndicators: false){
+                            HStack{
+                                ForEach(viewModel.books, id: \.id){ book in
+                                    NavigationLink(destination: BookView(book: book)){
+                                        ZStack{
+                                            RoundedRectangle(cornerRadius: 4)
+                                                .frame(width: 88, height: 120)
+                                                .foregroundStyle(.gray)
+                                            let imgCover = UIImage(data: book.bookCoverImg!)
+                                            Image(uiImage: imgCover!)
+                                                .resizable()
+                                                .frame(width: 88, height: 120)
+                                                .padding(.trailing, 24)
+                                                .padding(.bottom, 16)
+                                        }
                                     }
                                 }
                             }
@@ -92,5 +105,6 @@ struct HomeView: View {
 
 
 #Preview {
-    HomeView()
+    @Previewable @State var fases = ""
+    HomeView(fases: $fases)
 }

@@ -8,8 +8,6 @@ import SwiftUI
 import UserNotifications
 
 struct EventCard: View {
-    @State var viewModel = ContentViewModel()
-    @State var isClicked: Bool = false
     @State var title: String = ""
     @State var date = Date()
     
@@ -35,25 +33,6 @@ struct EventCard: View {
                 .padding(.leading, 120)
             }
             .foregroundStyle(Color("InvertedTextColor"))
-            
-            //                UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { sucess, error in
-            //                    if sucess{
-            //                        print("Notification ON")
-            //                        let content = UNMutableNotificationContent()
-            //                        content.title = "Evento próximo!"
-            //                        content.subtitle = "Está na hora do seu evento começar."
-            //                        content.sound = .default
-            //                        content.badge = 1
-            //
-            //                        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)
-            //
-            //                        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
-            //
-            //                        UNUserNotificationCenter.current().add(request)
-            //                    } else if let error {
-            //                        print(error.localizedDescription)
-            //                    }
-            //                }
         }
     }
 }

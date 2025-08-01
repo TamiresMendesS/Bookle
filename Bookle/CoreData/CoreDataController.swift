@@ -162,4 +162,34 @@ class CoreDataController: ObservableObject{
         viewContext.delete(participant)
         saveContext()
     }
+    
+    //MARK: - REVIEWS RELATED
+    
+    func createReview(reviewTitle: String, reviewWritten: String) -> Review {
+        let review = Review(context: viewContext)
+        
+        review.reviewTitle = reviewTitle
+        review.reviewWritten = reviewWritten
+        print(review)
+        saveContext()
+        return review
+    }
+    
+    func fetchAllReviews() -> [Review] {
+        let fetchRequest: NSFetchRequest<Review> = Review.fetchRequest()
+        
+        do{
+            let result = try viewContext.fetch(fetchRequest)
+            saveContext()
+            return result
+        } catch {
+            print("Error fetching Reviews: \(error.localizedDescription)")
+            return[]
+        }
+    }
+    
+    func deleteReview(_ review: Review){
+        viewContext.delete(review)
+        saveContext()
+    }
 }

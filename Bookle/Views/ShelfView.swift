@@ -9,6 +9,7 @@ import SwiftUI
 struct ShelfView: View {
     @StateObject var viewModel = ContentViewModel()
     @State var searchableText = ""
+    var flowerProgress = GoalProgress()
     
     let columns = [
         GridItem(.flexible()),

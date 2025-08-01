@@ -8,7 +8,11 @@
 import SwiftUI
 
 struct DataView: View {
+    //@ObservedObject var viewModel = ContentViewModel()
+    
     var body: some View{
+        //let convertString = String(viewModel.books.count)
+        
         ZStack{
             ZStack{
                 Color("BackgroundColor")
@@ -16,7 +20,7 @@ struct DataView: View {
                 VStack{
                     Text("Você já leu...")
                         .padding(.trailing, 200)
-                    Text("5")
+                    Text("0")
                         .font(.system(size: 128))
                     Text("livros!")
                         .padding(.leading, 200)
@@ -29,6 +33,9 @@ struct DataView: View {
                 ProgressContent()
                     .padding(.top, 300)
         }
+//        .onAppear{
+//            viewModel.getBook()
+//        }
     }
 }
 
