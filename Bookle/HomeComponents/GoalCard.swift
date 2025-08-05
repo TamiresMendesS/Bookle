@@ -22,7 +22,7 @@ struct GoalCard: View {
                         .frame(width: 424, height: 48)
                         .foregroundStyle(Color("BrownDetail"))
                         .padding(.top, 380)
-                    Text("Você possui uma meta! Você consegue!")
+                    Text("Adicione livros e faça a plantinha crescer!")
                         .foregroundStyle(Color("GreenLowOpacity"))
                         .padding(.bottom, 64)
                     Image(fases)

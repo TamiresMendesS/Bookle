@@ -17,7 +17,7 @@ struct ContentView: View {
             TabView{
                 HomeView(fases: $fases)
                     .tabItem{
-                        Label("Home", systemImage: "house")
+                        Label("Início", systemImage: "house")
                     }
                 ShelfView()
                     .tabItem{
@@ -35,7 +35,7 @@ struct ContentView: View {
 //                    }
                 EventView()
                     .tabItem{
-                        Label("Eventos", systemImage: "star")
+                        Label("Eventos de Leitura", systemImage: "book.fill")
                     }
                     .onDisappear{
                         fases = GoalProgress.flowerProgression(viewModel: viewModel)

@@ -9,10 +9,8 @@ import SwiftUI
 
 struct BookView: View {
     @ObservedObject var book: Books
-   // @ObservedObject var review: Review
     @ObservedObject var viewModel = ContentViewModel()
     
-    //var review: Review
     @State var progressionBar: Int = 0
     
     var body: some View{
@@ -31,13 +29,57 @@ struct BookView: View {
                     .bold()
                 Text(book.bookAuthor ?? "Sem autor")
                     .foregroundStyle(.white)
-//                HStack{
-//                    Image(systemName: "star.fill")
-//                    Image(systemName: "star.fill")
-//                    Image(systemName: "star.fill")
-//                    Image(systemName: "star.fill")
-//                    Image(systemName: "star.fill")
-//                }
+                
+                if book.bookStars == 1{
+                    HStack{
+                        Image(systemName: "star.fill")
+                        Image(systemName: "star")
+                        Image(systemName: "star")
+                        Image(systemName: "star")
+                        Image(systemName: "star")
+                    }
+                } else if book.bookStars == 2{
+                    HStack{
+                        Image(systemName: "star.fill")
+                        Image(systemName: "star.fill")
+                        Image(systemName: "star")
+                        Image(systemName: "star")
+                        Image(systemName: "star")
+                    }
+                } else if book.bookStars == 3{
+                    HStack{
+                        Image(systemName: "star.fill")
+                        Image(systemName: "star.fill")
+                        Image(systemName: "star.fill")
+                        Image(systemName: "star")
+                        Image(systemName: "star")
+                    }
+                } else if book.bookStars == 4{
+                    HStack{
+                        Image(systemName: "star.fill")
+                        Image(systemName: "star.fill")
+                        Image(systemName: "star.fill")
+                        Image(systemName: "star.fill")
+                        Image(systemName: "star")
+                    }
+                } else if book.bookStars == 5{
+                    HStack{
+                        Image(systemName: "star.fill")
+                        Image(systemName: "star.fill")
+                        Image(systemName: "star.fill")
+                        Image(systemName: "star.fill")
+                        Image(systemName: "star.fill")
+                    }
+                } else {
+                    HStack{
+                        Image(systemName: "star")
+                        Image(systemName: "star")
+                        Image(systemName: "star")
+                        Image(systemName: "star")
+                        Image(systemName: "star")
+                    }
+                }
+                
                 Text("Capítulos:  \(convertString)")
                     .font(.title3)
                     .bold()
@@ -48,44 +90,47 @@ struct BookView: View {
                     .frame(width: 320)
                     .overlay(Color("TextColor"))
                 
-//                HStack{
-//                    Text("Adicionar Análise")
-//                        .font(.title3)
-//                        .bold()
-//                        .padding(.top, 8)
-//                        .padding(.trailing, 170)
-//                    NavigationLink(destination: BookReview()){
-//                        Image(systemName: "plus")
-//                            .font(.title2)
-//                            .bold()
-//                            .foregroundStyle(Color("TextColor"))
-//                    }
-//                }
-//                
-//                List{
-//                    Section{
-//                        ForEach(viewModel.reviews.suffix(10).reversed()){ review in
-//                            ReviewCard(reviewTitle: review.reviewTitle ?? "")
-//                                .swipeActions{
-//                                    Button(role: .destructive){
-//                                        viewModel.deleteReview(review)
-//                                        viewModel.getReviews()
-//                                    } label: {
-//                                        Image(systemName: "trash")
-//                                    }
-//                                }
-//                        }
-//                    }
-//                    .listRowSeparator(.hidden)
-//                    .listRowBackground(Color("BackgroundColor"))
-//                }
-//                .scrollContentBackground(.hidden)
+                HStack{
+                    Text("Adicionar Análise")
+                        .font(.title3)
+                        .bold()
+                        .padding(.top, 8)
+                        .padding(.trailing, 170)
+                    NavigationLink(destination: BookReview(book: book)){
+                        Image(systemName: "plus")
+                            .font(.title2)
+                            .bold()
+                            .foregroundStyle(Color("TextColor"))
+                    }
+                }
+                
+                List{
+                    Section{
+                        ForEach(viewModel.reviews.filter({ $0.bookId == book.id})) { review in
+                            NavigationLink(destination: ReviewView(review: review)){
+                                ReviewCard(reviewTitle: review.reviewTitle ?? "")
+                                    .swipeActions{
+                                        Button(role: .destructive){
+                                            viewModel.deleteReview(review)
+                                            viewModel.getReviews()
+                                        } label: {
+                                            Image(systemName: "trash")
+                                        }
+                                    }
+                            }
+                        }
+                    }
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color("BackgroundColor"))
+                }
+                .scrollContentBackground(.hidden)
+                .scrollIndicators(.hidden)
                 
                 
-//                Text("Progresso dos Capítulos: ")
+                //                Text("Progresso dos Capítulos: ")
                 //fazer aqui uma barra de progresso provavelmente
-//                ProgressView(value: book.bookChapters)
-//                Button("More") { progressionBar+=0.05 }
+                //                ProgressView(value: book.bookChapters)
+                //                Button("More") { progressionBar+=0.05 }
                 
             }
             .padding(.bottom, 20)

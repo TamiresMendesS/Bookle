@@ -60,7 +60,7 @@ struct HomeView: View {
                     } else {
                         ScrollView(.horizontal, showsIndicators: false){
                             HStack{
-                                ForEach(viewModel.books, id: \.id){ book in
+                                ForEach(viewModel.books.suffix(5).reversed(), id: \.id){ book in
                                     NavigationLink(destination: BookView(book: book)){
                                         ZStack{
                                             RoundedRectangle(cornerRadius: 4)

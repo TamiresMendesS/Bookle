@@ -17,8 +17,7 @@ struct CreateBook: View {
     @State var title: String = ""
     @State var author: String = ""
     @State var chapters: Int = 0
-    
-   // let imagePermission = PhotosPermission()
+    @State var rating: Int = 0
     
     var body: some View{
         NavigationStack{
@@ -51,6 +50,15 @@ struct CreateBook: View {
                     }
                         .padding(.leading, 116)
                         .padding(.bottom, 16)
+                    
+                    HStack{
+                        Text("Estrelas: ")
+                        Picker("Rating", selection: $rating){
+                            ForEach(0..<6){
+                                Text(String($0))
+                            }
+                        }
+                    }
                     
                     Text("Título do Livro:")
                     TextField("", text: $title)
@@ -97,7 +105,7 @@ struct CreateBook: View {
         .toolbar{
             ToolbarItem(placement: .topBarTrailing) {
                 Button{
-                    viewModel.createBook(bookTitle: title, bookAuthor: author, bookChapters: chapters, bookCoverImg: (selectedImage ?? UIImage(named: "defaultCover"))!)
+                    viewModel.createBook(bookTitle: title, bookAuthor: author, bookChapters: chapters, bookCoverImg: (selectedImage ?? UIImage(named: "defaultCover"))!, bookStars: rating)
                     dismiss()
                 } label: {
                     Text("OK")

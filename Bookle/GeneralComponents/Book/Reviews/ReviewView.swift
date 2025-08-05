@@ -7,21 +7,34 @@
 import SwiftUI
 
 struct ReviewView: View {
-    //@ObservedObject var review: Review
-    //@ObservedObject var viewModel = ContentViewModel()
+    @ObservedObject var review: Review
+    @ObservedObject var viewModel = ContentViewModel()
     
     var body: some View{
-//        ZStack{
-//            Color("BackgroundColor")
-//                .ignoresSafeArea()
-//            VStack{
-//                Text(review.reviewTitle ?? "")
-//                Text(review.reviewWritten ?? "")
-//            }
-//        }
+        ZStack{
+            Color("BackgroundColor")
+                .ignoresSafeArea()
+            VStack{
+                Text(review.reviewTitle ?? "")
+                    .fontWeight(.heavy)
+                    .font(.system(size: 28))
+                Divider()
+                    .frame(width: 320)
+                    .overlay(Color("TextColor"))
+                ScrollView{
+                    Text(review.reviewWritten ?? "")
+                        .multilineTextAlignment(.center)
+                }
+                .scrollIndicators(.hidden)
+            }
+            .foregroundStyle(Color("TextColor"))
+            .padding(.bottom, 20)
+            .padding()
+        }
     }
 }
 
-//#Preview {
-//    ReviewView()
-//}
+#Preview {
+    @Previewable @State var review = Review()
+    ReviewView(review: review)
+}

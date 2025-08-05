@@ -38,7 +38,7 @@ class CoreDataController: ObservableObject{
     
     //MARK: - BOOKS RELATED
     
-    func createBook(bookTitle: String, bookAuthor: String, bookChapters: Int, bookCoverImg: UIImage) -> Books{
+    func createBook(bookTitle: String, bookAuthor: String, bookChapters: Int, bookCoverImg: UIImage, bookStars: Int) -> Books{
         let book = Books(context: viewContext)
         
         book.id = UUID()
@@ -46,6 +46,8 @@ class CoreDataController: ObservableObject{
         book.bookAuthor = bookAuthor
         book.bookChapters = Int16(bookChapters)
         book.bookCoverImg = bookCoverImg.jpegData(compressionQuality: 1.0)
+        book.bookStars = Int16(bookStars)
+
         print(book)
         saveContext()
         return book
@@ -165,12 +167,14 @@ class CoreDataController: ObservableObject{
     
     //MARK: - REVIEWS RELATED
     
-    func createReview(reviewTitle: String, reviewWritten: String) -> Review {
+    func createReview(reviewTitle: String, reviewWritten: String, bookId: UUID) -> Review {
         let review = Review(context: viewContext)
         
+        review.reviewId = UUID()
         review.reviewTitle = reviewTitle
         review.reviewWritten = reviewWritten
-        print(review)
+        review.bookId = bookId
+        
         saveContext()
         return review
     }

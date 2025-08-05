@@ -11,13 +11,16 @@ struct ProgressContent: View {
     
     var body: some View{
         let convertString = String(viewModel.books.count)
+        let eventString = String(viewModel.events.count)
+        let participantString = String(viewModel.participants.count)
         
         List{
             Section{
                 Text("Livros adicionados: \(convertString)")
 //                Text("Finalizados: 0")
 //                Text("Em andamento: 2")
-//                Text("Metas concluídas: 0")
+                Text("Eventos de leitura adicionados: \(eventString)")
+                Text("Participantes em eventos adicionados: \(participantString)")
             }
             .foregroundStyle(Color("TextColor"))
             .listRowSeparatorTint(Color("TextColor"))

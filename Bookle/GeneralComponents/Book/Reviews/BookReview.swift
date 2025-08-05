@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct BookReview: View {
+    @ObservedObject var book: Books
     @ObservedObject var viewModel = ContentViewModel()
     @Environment(\.dismiss) var dismiss
     
@@ -15,6 +16,7 @@ struct BookReview: View {
     @State var writtenReview: String = ""
     
     var body: some View{
+        
         ZStack{
             Color("BackgroundColor")
                 .ignoresSafeArea()
@@ -43,7 +45,7 @@ struct BookReview: View {
             .toolbar{
                 ToolbarItem{
                     Button{
-                        viewModel.createReview(reviewTitle: titleReview, reviewWritten: writtenReview)
+                        viewModel.createReview(reviewTitle: titleReview, reviewWritten: writtenReview, bookId: book.id ?? UUID())
                         dismiss()
                     } label: {
                         Text("OK")
@@ -56,6 +58,6 @@ struct BookReview: View {
     }
 
 
-#Preview {
-    BookReview()
-}
+//#Preview {
+//    BookReview()
+//}

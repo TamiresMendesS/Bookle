@@ -11,7 +11,7 @@ struct EventView: View {
     // @ObservedObject var event: Events
     @StateObject var viewModel = ContentViewModel()
     @State var isClicked = false
-
+    
     
     var body: some View{
         NavigationStack{
@@ -22,13 +22,13 @@ struct EventView: View {
                 //MARK: - ÁREA DE ADD EVENTOS
                 VStack(alignment: .leading){
                     HStack{
-                        Image(systemName: "party.popper.fill")
-                        Text("Eventos marcados")
+                        Image(systemName: "book.closed.fill")
+                        Text("Reuniões de leitura")
                     }
                     .padding()
                     List{
                         Section{
-                            ForEach(viewModel.events.suffix(10).reversed()){event in
+                            ForEach(viewModel.events.reversed()){event in
                                 let eventNotification = Notification(event: event)
                                 
                                 HStack{
@@ -36,8 +36,9 @@ struct EventView: View {
                                     Button{
                                         requirePermission()
                                         eventNotification.userNotification()
-                                    } label: {
-                                        Image(systemName: event.eventNotification ? "bell.fill" : "bell")
+                                    }
+                                    label: {
+                                        Image(systemName: event.eventNotification ? "checkmark.square.fill" : "checkmark.square")
                                             .resizable()
                                             .frame(width: 36, height: 36)
                                             .foregroundStyle(Color("TextColor"))
@@ -75,7 +76,7 @@ struct EventView: View {
                     .padding()
                     VStack{
                         ScrollView(showsIndicators: false){
-                            ForEach(viewModel.participants.suffix(10).reversed()){participant in
+                            ForEach(viewModel.participants.reversed()){participant in
                                 ParticipantCard(participantName: participant.name ?? "", participantSugestion: participant.sugestion ?? "")
                                     .contextMenu{
                                         Button(role: .destructive){
@@ -97,14 +98,17 @@ struct EventView: View {
                     Button {
                         isClicked.toggle()
                     } label: {
-                        ZStack{
-                            RoundedRectangle(cornerRadius: 4)
-                                .frame(width: 364, height: 35)
-                                .foregroundStyle(Color("TextColor"))
-                            Image(systemName: "plus")
-                                .font(.title2)
-                                .bold()
-                                .foregroundStyle(Color("InvertedTextColor"))
+                        VStack{
+                            Text("Adicionar participante")
+                            ZStack{
+                                RoundedRectangle(cornerRadius: 4)
+                                    .frame(width: 364, height: 35)
+                                    .foregroundStyle(Color("TextColor"))
+                                Image(systemName: "plus")
+                                    .font(.title2)
+                                    .bold()
+                                    .foregroundStyle(Color("InvertedTextColor"))
+                            }
                         }
                     }
                     .padding()
@@ -117,7 +121,7 @@ struct EventView: View {
             }
             .toolbar{
                 ToolbarItem(placement: .navigation){
-                    Text("Eventos")
+                    Text("Eventos de leitura")
                         .font(.title)
                         .bold()
                         .foregroundStyle(Color("TextColor"))

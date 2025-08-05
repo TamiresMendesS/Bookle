@@ -21,8 +21,8 @@ class ContentViewModel: ObservableObject{
         books = CoreDataController.shared.fetchAllBooks()
     }
     
-    func createBook(bookTitle: String, bookAuthor: String, bookChapters: Int, bookCoverImg: UIImage){
-        let result = CoreDataController.shared.createBook(bookTitle: bookTitle, bookAuthor: bookAuthor, bookChapters: bookChapters, bookCoverImg: bookCoverImg)
+    func createBook(bookTitle: String, bookAuthor: String, bookChapters: Int, bookCoverImg: UIImage, bookStars: Int){
+        let result = CoreDataController.shared.createBook(bookTitle: bookTitle, bookAuthor: bookAuthor, bookChapters: bookChapters, bookCoverImg: bookCoverImg, bookStars: bookStars)
         self.books.append(result)
     }
     
@@ -87,8 +87,8 @@ class ContentViewModel: ObservableObject{
         reviews = CoreDataController.shared.fetchAllReviews()
     }
     
-    func createReview(reviewTitle: String, reviewWritten: String){
-        let result = CoreDataController.shared.createReview(reviewTitle: reviewTitle, reviewWritten: reviewWritten)
+    func createReview(reviewTitle: String, reviewWritten: String, bookId: UUID){
+        let result = CoreDataController.shared.createReview(reviewTitle: reviewTitle, reviewWritten: reviewWritten, bookId: bookId)
         self.reviews.append(result)
     }
     

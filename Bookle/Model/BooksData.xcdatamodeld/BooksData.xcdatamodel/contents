@@ -4,6 +4,7 @@
         <attribute name="bookAuthor" optional="YES" attributeType="String"/>
         <attribute name="bookChapters" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="bookCoverImg" optional="YES" attributeType="Binary"/>
+        <attribute name="bookStars" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="bookTitle" optional="YES" attributeType="String"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
     </entity>
@@ -24,6 +25,8 @@
         <attribute name="sugestion" optional="YES" attributeType="String"/>
     </entity>
     <entity name="Review" representedClassName="Review" syncable="YES" codeGenerationType="class">
+        <attribute name="bookId" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="reviewId" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <attribute name="reviewTitle" optional="YES" attributeType="String"/>
         <attribute name="reviewWritten" optional="YES" attributeType="String"/>
     </entity>
