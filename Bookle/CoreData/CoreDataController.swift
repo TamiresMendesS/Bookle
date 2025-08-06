@@ -38,7 +38,7 @@ class CoreDataController: ObservableObject{
     
     //MARK: - BOOKS RELATED
     
-    func createBook(bookTitle: String, bookAuthor: String, bookChapters: Int, bookCoverImg: UIImage, bookStars: Int) -> Books{
+    func createBook(bookTitle: String, bookAuthor: String, bookChapters: Int, bookCoverImg: UIImage, bookStars: Int, isFav: Bool) -> Books{
         let book = Books(context: viewContext)
         
         book.id = UUID()
@@ -47,6 +47,7 @@ class CoreDataController: ObservableObject{
         book.bookChapters = Int16(bookChapters)
         book.bookCoverImg = bookCoverImg.jpegData(compressionQuality: 1.0)
         book.bookStars = Int16(bookStars)
+        book.isFav = isFav
 
         print(book)
         saveContext()
@@ -65,6 +66,8 @@ class CoreDataController: ObservableObject{
             return[]
         }
     }
+    
+   // func fetchAllFavs() -> [Books]
     
     func deleteBook(_ book: Books){
         viewContext.delete(book)

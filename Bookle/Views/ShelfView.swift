@@ -8,6 +8,7 @@ import SwiftUI
 
 struct ShelfView: View {
     @StateObject var viewModel = ContentViewModel()
+    @State var book = Books()
     @State var searchableText = ""
     var flowerProgress = GoalProgress()
     
@@ -68,7 +69,7 @@ struct ShelfView: View {
                         .foregroundStyle(Color("TextColor"))
                 }
                 ToolbarItem{
-                    NavigationLink(destination: CreateBook(viewModel: ContentViewModel())){
+                    NavigationLink(destination: CreateBook(viewModel: ContentViewModel(), book: book)){
                         Image(systemName: "plus")
                             .font(.title2)
                             .bold()

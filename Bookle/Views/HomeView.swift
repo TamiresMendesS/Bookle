@@ -19,36 +19,6 @@ struct HomeView: View {
                     .padding(.bottom, 575)
                 VStack(alignment: .leading){
                     
-                    //MARK: - LIVROS EM ANDAMENTO
-                    Text("Em Andamento")
-                        .font(.title2)
-                        .bold()
-                    if viewModel.books.count == 0{
-                        Text("Nenhum livro foi adicionado.")
-                            .padding(.top,40)
-                            .padding(.bottom, 40)
-                    } else {
-                        ScrollView(.horizontal, showsIndicators: false){
-                            HStack{
-                                ForEach(viewModel.books, id: \.id){ book in
-                                    NavigationLink(destination: BookView(book: book)){
-                                        ZStack{
-                                            RoundedRectangle(cornerRadius: 4)
-                                                .frame(width: 88, height: 120)
-                                                .foregroundStyle(.gray)
-                                            let imgCover = UIImage(data: book.bookCoverImg!)
-                                            Image(uiImage: imgCover!)
-                                                .resizable()
-                                                .frame(width: 88, height: 120)
-                                                .padding(.trailing, 24)
-                                                .padding(.bottom, 16)
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    
                     //MARK: - LIVROS RECENTEMENTE ADICIONADOS
                     Text("Recentemente Adicionados")
                         .font(.title2)
@@ -78,6 +48,36 @@ struct HomeView: View {
                             }
                         }
                     }
+                    
+                    //MARK: - LIVROS FAVORITOS
+                    Text("Favoritos")
+                        .font(.title2)
+                        .bold()
+                    if viewModel.books.count == 0{
+                        Text("Nenhum livro foi adicionado.")
+                            .padding(.top,40)
+                            .padding(.bottom, 40)
+                    } else {
+                        ScrollView(.horizontal, showsIndicators: false){
+                            HStack{
+                                ForEach(viewModel.books.reversed(), id: \.id){ book in
+                                    NavigationLink(destination: BookView(book: book)){
+                                        ZStack{
+                                            RoundedRectangle(cornerRadius: 4)
+                                                .frame(width: 88, height: 120)
+                                                .foregroundStyle(.gray)
+                                            let imgCover = UIImage(data: book.bookCoverImg!)
+                                            Image(uiImage: imgCover!)
+                                                .resizable()
+                                                .frame(width: 88, height: 120)
+                                                .padding(.trailing, 24)
+                                                .padding(.bottom, 16)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
                 .padding(.top, 220)
                 .padding(.leading, 20)
@@ -86,6 +86,7 @@ struct HomeView: View {
             .padding(.leading, 20)
             .padding(.top, 100)
             .onAppear(perform: viewModel.getBook)
+            //.onAppear(perform: viewModel.getFav)
 //            .toolbar{
 //                ToolbarItem(placement: .confirmationAction){
 //                    NavigationLink(destination: GoalsView()){

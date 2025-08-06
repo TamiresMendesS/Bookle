@@ -7,8 +7,11 @@
 import PhotosUI
 import SwiftUI
 
+//TODO: TALVEZ REMOVER FAVORITOS DO CONTROLLER OU MUDAR LÁ
+
 struct CreateBook: View {
     @ObservedObject var viewModel = ContentViewModel()
+    @ObservedObject var book: Books
     @Environment(\.dismiss) var dismiss
     
     @State var pickerImage: PhotosPickerItem?
@@ -18,8 +21,11 @@ struct CreateBook: View {
     @State var author: String = ""
     @State var chapters: Int = 0
     @State var rating: Int = 0
+    //@State var isFavorite: Bool = false
     
     var body: some View{
+        var favoriteVar = BookView(book: book)
+        
         NavigationStack{
             ZStack{
                 Color("BackgroundColor")
@@ -103,6 +109,20 @@ struct CreateBook: View {
             }
         }
         .toolbar{
+//            ToolbarItem(placement: .principal){
+//                    Button{
+//                        isFavorite = true
+//                    } label: {
+//                        Image(systemName: isFavorite ? "star.fill" : "star")
+//                            .resizable()
+//                            .frame(width: 36, height: 36)
+//                            .foregroundStyle(Color("TextColor"))
+//                            .padding()
+////                                    .onTapGesture{
+////                                        book.isFav = isFavorite
+////                                    }
+//                    }
+//                }
             ToolbarItem(placement: .topBarTrailing) {
                 Button{
                     viewModel.createBook(bookTitle: title, bookAuthor: author, bookChapters: chapters, bookCoverImg: (selectedImage ?? UIImage(named: "defaultCover"))!, bookStars: rating)
@@ -112,6 +132,7 @@ struct CreateBook: View {
                         .foregroundStyle(Color("TextColor"))
                 }
             }
+
         }
     }
     
@@ -124,5 +145,22 @@ struct CreateBook: View {
 }
 
 #Preview {
-    CreateBook()
+    @Previewable @State var book = Books()
+    
+    CreateBook(book: book)
 }
+//
+//ToolbarItem(placement: .principal){
+//        Button{
+//            isFavorite = true
+//        } label: {
+//            Image(systemName: isFavorite ? "star.fill" : "star")
+//                .resizable()
+//                .frame(width: 36, height: 36)
+//                .foregroundStyle(Color("TextColor"))
+//                .padding()
+////                        .onTapGesture{
+////                            book.isFav = isFavorite
+////                        }
+//        }
+//    }

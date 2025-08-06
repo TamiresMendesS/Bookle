@@ -12,6 +12,7 @@ struct BookView: View {
     @ObservedObject var viewModel = ContentViewModel()
     
     @State var progressionBar: Int = 0
+    @State var isFavorite: Bool = false
     
     var body: some View{
         let convertString = String(book.bookChapters)
@@ -139,6 +140,23 @@ struct BookView: View {
         .foregroundStyle(Color("TextColor"))
         .onAppear(){
             viewModel.getBook()
+        }
+        .toolbar{
+            ToolbarItem(placement: .confirmationAction){
+                    Button{
+                        isFavorite.toggle()
+                        book.isFav = isFavorite
+                    } label: {
+                        Image(systemName: book.isFav ? "star.fill" : "star")
+                            .resizable()
+                            .frame(width: 36, height: 36)
+                            .foregroundStyle(Color("GoldenDetail"))
+                            .padding()
+                            .onTapGesture{
+                                viewModel.toggleFav(book)
+                            }
+                    }
+                }
         }
     }
 }
