@@ -21,11 +21,8 @@ struct CreateBook: View {
     @State var author: String = ""
     @State var chapters: Int = 0
     @State var rating: Int = 0
-    //@State var isFavorite: Bool = false
     
     var body: some View{
-        var favoriteVar = BookView(book: book)
-        
         NavigationStack{
             ZStack{
                 Color("BackgroundColor")
@@ -109,20 +106,6 @@ struct CreateBook: View {
             }
         }
         .toolbar{
-//            ToolbarItem(placement: .principal){
-//                    Button{
-//                        isFavorite = true
-//                    } label: {
-//                        Image(systemName: isFavorite ? "star.fill" : "star")
-//                            .resizable()
-//                            .frame(width: 36, height: 36)
-//                            .foregroundStyle(Color("TextColor"))
-//                            .padding()
-////                                    .onTapGesture{
-////                                        book.isFav = isFavorite
-////                                    }
-//                    }
-//                }
             ToolbarItem(placement: .topBarTrailing) {
                 Button{
                     viewModel.createBook(bookTitle: title, bookAuthor: author, bookChapters: chapters, bookCoverImg: (selectedImage ?? UIImage(named: "defaultCover"))!, bookStars: rating)

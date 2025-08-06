@@ -67,7 +67,18 @@ class CoreDataController: ObservableObject{
         }
     }
     
-   // func fetchAllFavs() -> [Books]
+//    func fetchAllFavs() -> [Books] {
+//        let fetchRequest: NSFetchRequest<Books> = Books.fetchRequest()
+//        
+//        do{
+//            let result = try viewContext.fetch(fetchRequest)
+//            saveContext()
+//            return result
+//        } catch {
+//            print("Error fetching Books: \(error.localizedDescription)")
+//            return[]
+//        }
+//    }
     
     func deleteBook(_ book: Books){
         viewContext.delete(book)

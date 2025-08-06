@@ -60,6 +60,7 @@ struct HomeView: View {
                     } else {
                         ScrollView(.horizontal, showsIndicators: false){
                             HStack{
+//                                viewModel.reviews.filter({ $0.bookId == book.id})
                                 ForEach(viewModel.books.reversed(), id: \.id){ book in
                                     NavigationLink(destination: BookView(book: book)){
                                         ZStack{

@@ -14,7 +14,7 @@ class ContentViewModel: ObservableObject{
     @Published var goals: [Goals] = []
     @Published var participants: [Participants] = []
     @Published var reviews: [Review] = []
-//    @Published var favorites: [Books] = []
+    @Published var favorites: [Books] = []
     
     //MARK: - BOOKS RELATED
     
@@ -23,19 +23,13 @@ class ContentViewModel: ObservableObject{
         //print(books.isFav)
     }
     
-//    func getFav(){
-//        favorites = CoreDataController.shared.fetchAllBooks()
-//    }
+    func getFav(){
+        favorites = CoreDataController.shared.fetchAllBooks()
+    }
     
     func createBook(bookTitle: String, bookAuthor: String, bookChapters: Int, bookCoverImg: UIImage, bookStars: Int){
         let result = CoreDataController.shared.createBook(bookTitle: bookTitle, bookAuthor: bookAuthor, bookChapters: bookChapters, bookCoverImg: bookCoverImg, bookStars: bookStars, isFav: false)
-        
-//        if isFav == true{
-//            self.favorites.append(result)
-//        }
-//        print(isFav)
         self.books.append(result)
-        
     }
     
     func deleteBook(_ book: Books){
@@ -46,6 +40,10 @@ class ContentViewModel: ObservableObject{
         book.isFav.toggle()
         CoreDataController.shared.saveContext()
         self.objectWillChange.send()
+        
+        if book.isFav == true{
+            self.favorites.append(book)
+        }
     }
     
     //MARK: - EVENTS RELATED
