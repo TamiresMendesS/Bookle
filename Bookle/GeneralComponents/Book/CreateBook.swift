@@ -7,8 +7,6 @@
 import PhotosUI
 import SwiftUI
 
-//TODO: TALVEZ REMOVER FAVORITOS DO CONTROLLER OU MUDAR LÁ
-
 struct CreateBook: View {
     @ObservedObject var viewModel = ContentViewModel()
     @ObservedObject var book: Books
@@ -132,18 +130,3 @@ struct CreateBook: View {
     
     CreateBook(book: book)
 }
-//
-//ToolbarItem(placement: .principal){
-//        Button{
-//            isFavorite = true
-//        } label: {
-//            Image(systemName: isFavorite ? "star.fill" : "star")
-//                .resizable()
-//                .frame(width: 36, height: 36)
-//                .foregroundStyle(Color("TextColor"))
-//                .padding()
-////                        .onTapGesture{
-////                            book.isFav = isFavorite
-////                        }
-//        }
-//    }

@@ -35,7 +35,7 @@ struct ContentView: View {
 //                    }
                 EventView()
                     .tabItem{
-                        Label("Eventos de Leitura", systemImage: "book.fill")
+                        Label("Eventos", systemImage: "book.fill")
                     }
                     .onDisappear{
                         fases = GoalProgress.flowerProgression(viewModel: viewModel)

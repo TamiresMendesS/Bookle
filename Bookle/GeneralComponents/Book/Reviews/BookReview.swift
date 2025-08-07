@@ -30,14 +30,14 @@ struct BookReview: View {
                     .padding(.bottom, 5)
                 
                 Text("Análise:")
-                    .padding(.bottom, 56)
                 TextField("", text: $writtenReview, axis: .vertical)
                     .textFieldStyle(CustomTextField.OtherField())
                     .previewLayout(.sizeThatFits)
                     .foregroundStyle(Color("TextColor"))
-                    .padding(.bottom, 380)
-                    .lineLimit(5...30)
+                    .padding(.bottom, 300)
+                    .lineLimit(10...30)
                 }
+            .padding(.top, 8)
             .padding()
             }
             .foregroundStyle(Color("TextColor"))
