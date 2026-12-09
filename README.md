@@ -1,4 +1,4 @@
-Bookle
+# Bookle
 
 Bookle is an iOS application designed to help readers discover, organize, and track their books. Built natively with SwiftUI, it combines personal library management with on-device AI-powered book recommendations.
 
