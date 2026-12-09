@@ -22,7 +22,7 @@ struct GoalCard: View {
                         .frame(width: 424, height: 48)
                         .foregroundStyle(Color("BrownDetail"))
                         .padding(.top, 380)
-                    Text("Adicione livros e faça a plantinha crescer!")
+                    Text("Adicione livros e acompanhe sua leitura!")
                         .foregroundStyle(Color("GreenLowOpacity"))
                         .padding(.bottom, 72)
                         .padding(.trailing, 20)
@@ -32,9 +32,6 @@ struct GoalCard: View {
                         .padding(.top, 240)
                         .padding(.trailing, 25)
                 }
-            }
-            .onAppear{
-                fases = GoalProgress.flowerProgression(viewModel: viewModel)
             }
     }
 }

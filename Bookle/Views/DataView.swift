@@ -30,8 +30,6 @@ struct DataView: View {
                 .bold()
                 .padding(.bottom, 424)
             }
-                ProgressContent()
-                    .padding(.top, 300)
         }
 //        .onAppear{
 //            viewModel.getBook()

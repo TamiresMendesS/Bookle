@@ -10,7 +10,6 @@ struct ShelfView: View {
     @StateObject var viewModel = ContentViewModel()
     @State var book = Books()
     @State var searchableText = ""
-    var flowerProgress = GoalProgress()
     
     let columns = [
         GridItem(.flexible()),
@@ -78,7 +77,7 @@ struct ShelfView: View {
                 }
             }
         }
-      //  .searchable(text: $searchableText)
+    //    .searchable(text: $searchableText)
     }
 }
 

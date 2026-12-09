@@ -18,7 +18,6 @@ struct HomeView: View {
                 GoalCard(fases: $fases)
                     .padding(.bottom, 575)
                 VStack(alignment: .leading){
-                    
                     //MARK: - LIVROS RECENTEMENTE ADICIONADOS
                     Text("Recentemente Adicionados")
                         .font(.title2)

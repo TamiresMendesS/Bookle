@@ -23,28 +23,19 @@ struct ContentView: View {
                     .tabItem{
                         Label("Estante", systemImage: "books.vertical")
                     }
-                    .onDisappear{
-                        fases = GoalProgress.flowerProgression(viewModel: viewModel)
-                    }
-//                DataView()
-//                    .tabItem{
-//                        Label("Dados", systemImage: "chart.pie")
-//                    }
-//                    .onDisappear{
-//                        fases = GoalProgress.flowerProgression(viewModel: viewModel)
-//                    }
-                EventView()
-                    .tabItem{
-                        Label("Eventos", systemImage: "book.fill")
-                    }
-                    .onDisappear{
-                        fases = GoalProgress.flowerProgression(viewModel: viewModel)
-                    }
+                    
+                if #available(iOS 26.0, *) {
+                    EventView()
+                        .tabItem{
+                            Label("Recomendações", systemImage: "book.fill")
+                        }
+                        
+                } else {
+                    // Fallback on earlier versions
+                }
             }
         }
-        .onAppear{
-            fases = GoalProgress.flowerProgression(viewModel: viewModel)
-        }
+        
     }
 }
 

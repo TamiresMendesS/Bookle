@@ -7,11 +7,13 @@
 
 import SwiftUI
 
+@available(iOS 26.0, *)
 struct EventView: View {
     // @ObservedObject var event: Events
     @StateObject var viewModel = ContentViewModel()
-    @State var isClicked = false
-    
+    @State var recommendationsBook: [BookRecommendationModel] = []
+    @State var isLoading = false
+    let service = RecommendationService()
     
     var body: some View{
         NavigationStack{
@@ -21,118 +23,78 @@ struct EventView: View {
                 
                 //MARK: - ÁREA DE ADD EVENTOS
                 VStack(alignment: .leading){
-                    HStack{
-                        Image(systemName: "book.closed.fill")
-                        Text("Reuniões de leitura")
-                    }
-                    .padding()
-                    List{
-                        Section{
-                            ForEach(viewModel.events.reversed()){event in
-                                let eventNotification = Notification(event: event)
-                                
-                                HStack{
-                                    EventCard(title: event.eventTitle ?? "", date: event.eventDate ?? Date.now)
-                                    Button{
-                                        requirePermission()
-                                        eventNotification.userNotification()
-                                    }
-                                    label: {
-                                        Image(systemName: event.eventNotification ? "checkmark.square.fill" : "checkmark.square")
-                                            .resizable()
-                                            .frame(width: 36, height: 36)
-                                            .foregroundStyle(Color("TextColor"))
-                                            .padding()
-                                            .onTapGesture{
-                                                viewModel.toggleDone(event)
-                                            }
-                                    }
+                    Button("Testar recomendações") {
+                        Task {
+                            isLoading = true
+                            do {
+                                if #available(iOS 26.0, *) {
+                                    let service = RecommendationService()
+                                } else {
+                                    // Fallback on earlier versions
                                 }
-                                .swipeActions{
-                                    Button(role: .destructive){
-                                        viewModel.deleteEvent(event)
-                                        viewModel.getEvents()
-                                    } label: {
-                                        Image(systemName: "trash")
-                                    }
+
+                                recommendationsBook = try await service.recommendBooks(
+                                    genres: ["Fantasy", "Romance", "Adventure"]
+                                )
+
+                                for book in recommendationsBook {
+                                    print("Título: \(book.bookRecTitle)")
+                                    print("Autor: \(book.bookRecAuthor)")
+                                    print("Genero: \(book.bookRecGenre)")
+                                    print("Ano: \(book.bookRecYear)")
+                                    print("Pages: \(book.bookRecPages)")
+                                    print("Motivo: \(book.recommendationReason)")
+                                    print("----------------")
                                 }
+
+                            } catch {
+                                print("Erro: \(error.localizedDescription)")
                             }
+                            isLoading = false
                         }
-                        .listRowSeparator(.hidden)
-                        .listRowBackground(Color("BackgroundColor"))
-                        .listRowInsets(EdgeInsets())
-                        
-                    }
-                    .scrollContentBackground(.hidden)
-                    .onAppear{
-                        viewModel.getEvents()
                     }
                     
-                    //MARK: - ÁREA DE ADD PARTICIPANTES
-                    HStack{
-                        Image(systemName: "person.3.fill")
-                        Text("Gerenciar grupo de leitura")
+                    if isLoading {
+                        ProgressView("Gerando recomendações...")
+                            .padding()
                     }
-                    .padding()
-                    VStack{
-                        ScrollView(showsIndicators: false){
-                            ForEach(viewModel.participants.reversed()){participant in
-                                ParticipantCard(participantName: participant.name ?? "", participantSugestion: participant.sugestion ?? "")
-                                    .contextMenu{
-                                        Button(role: .destructive){
-                                            viewModel.deleteParticipant(participant)
-                                            viewModel.getParticipants()
-                                        } label: {
-                                            Label("Deletar participante", systemImage: "trash")
-                                        }
-                                    }
+
+                    ScrollView {
+                        LazyVStack(alignment: .leading, spacing: 16) {
+
+                            ForEach(Array(self.recommendationsBook.enumerated()), id: \.offset) { index, book in
+
+   
+                                VStack(alignment: .leading, spacing: 8) {
+
+                                    Text("Título: \(book.bookRecTitle)")
+                                    Text("Autor: \(book.bookRecAuthor.joined(separator: ", "))")
+                                    Text("Gênero: \(book.bookRecGenre.joined(separator: ", "))")
+                                    Text("Ano: \(book.bookRecYear)")
+                                    Text("Páginas: \(book.bookRecPages)")
+                                    Text(book.recommendationReason)
+                                        .font(.body)
+                                        .foregroundStyle(.secondary)
+                                }
+                                .padding()
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(Color("TextColor").opacity(0.1))
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
                             }
                         }
-                    }
-                    .padding()
-                    .onAppear{
-                        viewModel.getParticipants()
                     }
                     
-                    //MARK: - botão para add participante
-                    Button {
-                        isClicked.toggle()
-                    } label: {
-                        VStack{
-                            Text("Adicionar participante")
-                            ZStack{
-                                RoundedRectangle(cornerRadius: 4)
-                                    .frame(width: 364, height: 35)
-                                    .foregroundStyle(Color("TextColor"))
-                                Image(systemName: "plus")
-                                    .font(.title2)
-                                    .bold()
-                                    .foregroundStyle(Color("InvertedTextColor"))
-                            }
-                        }
-                    }
-                    .padding()
-                    .sheet(isPresented: $isClicked, content: {
-                        CreateParticipant()
-                    })
+                
                     
                 }
                 .foregroundStyle(Color("TextColor"))
             }
             .toolbar{
                 ToolbarItem(placement: .navigation){
-                    Text("Eventos de leitura")
+                    Text("Recomendações")
                         .font(.title)
                         .bold()
                         .foregroundStyle(Color("TextColor"))
-                }
-                ToolbarItem{
-                    NavigationLink(destination: CreateEvent()){
-                        Image(systemName: "plus")
-                            .font(.title2)
-                            .bold()
-                            .foregroundStyle(Color("TextColor"))
-                    }
                 }
             }
         }
@@ -148,5 +110,9 @@ struct EventView: View {
 }
 
 #Preview {
-    EventView()
+    if #available(iOS 26.0, *) {
+        EventView()
+    } else {
+        // Fallback on earlier versions
+    }
 }
